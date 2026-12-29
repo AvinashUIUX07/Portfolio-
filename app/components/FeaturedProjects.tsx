@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Project } from "../content";
 import { Icon } from "./Icons";
 import { Visual } from "./Visual";
@@ -49,7 +49,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
     <div className="showcase">
       <ol className="showcase-cards">
         {ordered.map((p, i) => (
-          <li key={p.title} ref={(el) => { cards.current[i] = el; }} style={{ "--i": i, "--tilt": `${i % 2 ? 2.5 : -2.5}deg` } as CSSProperties}>
+          <li key={p.title} data-active={i === active || undefined} ref={(el) => { cards.current[i] = el; }} style={{ "--i": i, "--tilt": `${i % 2 ? 2.5 : -2.5}deg` } as CSSProperties}>
             <ShowcaseCard project={p} />
           </li>
         ))}
@@ -83,6 +83,22 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
   );
 }
 
+/** The card leans towards the mouse, with a soft light under it. */
+function lean(e: PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const card = e.currentTarget, box = card.getBoundingClientRect();
+  const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+  card.style.setProperty("--mx", `${x * 100}%`);
+  card.style.setProperty("--my", `${y * 100}%`);
+  card.style.setProperty("--ry", `${(x - 0.5) * 9}deg`);
+  card.style.setProperty("--rx", `${(0.5 - y) * 7}deg`);
+}
+
+function settle(e: PointerEvent<HTMLElement>) {
+  e.currentTarget.style.removeProperty("--rx");
+  e.currentTarget.style.removeProperty("--ry");
+}
+
 function ShowcaseCard({ project }: { project: Project }) {
   const { title, tag, category, description, scope, visual, image, href } = project;
   const body = (
@@ -98,6 +114,8 @@ function ShowcaseCard({ project }: { project: Project }) {
   const props = {
     className: "showcase-card",
     "data-kind": isPrototype(project) ? "prototype" : "ui",
+    onPointerMove: lean,
+    onPointerLeave: settle,
   };
   return href
     ? <a href={href} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {})} {...props}>{body}</a>

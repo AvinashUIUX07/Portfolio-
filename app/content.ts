@@ -37,9 +37,9 @@ export const profile = {
   tagline: "Designing for both user needs and business goals.",
   email: "avinashnalawade2004@gmail.com",
   phone: "9137272180",
-  resumeUrl: "#about", // TODO: e.g. "/resume.pdf" after adding it to /public
-  avatar: "/profile.jpg" as string | undefined,
-  portrait: "/profile.jpg" as string | undefined,
+  resumeUrl: "https://drive.google.com/file/d/1hR1pksT58VyxCVHXi6f1xU8Ztnp9weub/view?usp=sharing",
+  avatar: "/profile-bw.jpg" as string | undefined,
+  portrait: "/profile-bw.jpg" as string | undefined,
   copyrightYear: 2026,
 };
 
@@ -143,29 +143,40 @@ export const experience: {
 }[] = [
   {
     company: "Devgroupcompanies",
-    role: "UI/UX Designer & Frontend Developer",
+    role: "UI/UX Designer & Frontend Developer · Sep 2026 – Present",
     current: true,
     headline: "Designing it. Building it.",
-    points: ["I wear both hats: shaping the user experience as a UI/UX designer and bringing it to life as a frontend developer."],
-    highlights: ["Design", "Develop", "Deliver"],
+    points: [
+      "I wear both hats: UI/UX designer and frontend developer.",
+      "Working on the e-commerce websites Macwala.com, DevAudioVideo and VIPfarm.",
+      "Handle their design and frontend for both desktop and mobile views.",
+      "I also work here as a vibe coder, using AI tools to design and build faster.",
+    ],
+    tools: ["Figma", "HTML", "CSS", "JavaScript", "React.js", "WordPress", "Photoshop", "Claude", "ChatGPT", "Gemini", "Stitch"],
+    highlights: ["Macwala.com", "DevAudioVideo", "VIPfarm"],
   },
   {
     company: "Saksham AI",
-    role: "UI/UX Designer & Frontend Developer",
+    role: "UI/UX Designer & Frontend Developer · Jan – Sep 2026",
     headline: "From a Figma frame to a working product.",
     points: [
       "Designed the screens, then turned them into frontend code, with AI and vibe coding in the workflow.",
       "Created the Saksham website.",
-      "Worked on the Helio app.",
+      "Worked on the Healio app.",
     ],
     tools: ["Figma", "Stitch", "Claude", "ChatGPT", "Gemini", "HTML", "CSS", "JavaScript", "React.js"],
-    highlights: ["Saksham Website", "Helio App", "Vibe Coding"],
+    highlights: ["Saksham Website", "Healio App", "Vibe Coding"],
   },
   {
     company: "slashRTC",
-    role: "UI/UX Developer",
+    role: "UI/UX Developer (Internship) · Sep – Dec 2025",
     headline: "Where my UI/UX journey began.",
-    points: ["Worked as a UI/UX developer, at the meeting point of design and code."],
+    points: [
+      "Internship as a UI/UX developer, at the meeting point of design and code.",
+      "Worked with HTML, CSS, JavaScript and React.js.",
+      "Used vanilla JavaScript for testing.",
+    ],
+    tools: ["HTML", "CSS", "JavaScript", "React.js", "Vanilla JS"],
     highlights: ["UI", "UX", "Code"],
   },
 ];
@@ -215,5 +226,29 @@ export const about = {
     "I started my career at SlashRTC, then worked at Saksham AI, and I now work at Devgroupcompanies.",
     "I have completed 2 paid internships.",
     "I hold a BCA from Sahyog College of IT & Management.",
+  ],
+};
+
+/** Shown under "How I Use AI": where AI helps, where it slows me down, and how I fix it. */
+export const aiReality = {
+  title: "Fast With AI, and Where It Slows Me Down",
+  fast: [
+    "Turning a rough idea into a page list and user flow.",
+    "Trying several layout options before picking one.",
+    "Writing the first version of HTML, CSS and React components.",
+    "Finding the likely cause of an error or a broken layout.",
+  ],
+  slow: [
+    "Vague prompts give generic results, and I end up redoing them.",
+    "AI code can look right but break on a real screen.",
+    "Fixing one thing can change something else.",
+    "In long chats the AI can lose track of the design.",
+  ],
+  problems: [
+    { problem: "The page looks fine on desktop but breaks on mobile.", fix: "I check phone widths after every section and fix spacing, text size and overflow early." },
+    { problem: "Images or icons do not show.", fix: "I check the file path and name, and make sure the file is really in the project." },
+    { problem: "The AI design does not match my Figma.", fix: "I give the exact colours, fonts and spacing, and build one section at a time." },
+    { problem: "A new change breaks an old section.", fix: "I make small changes, test each one and use Git so I can go back." },
+    { problem: "On WordPress stores, a theme or plugin style overrides my CSS.", fix: "I inspect the element in the browser, find the rule that wins and override only that part." },
   ],
 };

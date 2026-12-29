@@ -1,14 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import { about, aiProcess, tools, experience, profile, projects, sections, socials, ticker } from "./content";
+import { about, aiProcess, aiReality, tools, experience, profile, projects, sections, socials, ticker } from "./content";
 import { CopyEmail } from "./components/CopyEmail";
 import { Cursor } from "./components/Cursor";
-import { FeaturedProjects } from "./components/FeaturedProjects";
+import { ProjectCarousel } from "./components/ProjectCarousel";
 import { Header } from "./components/Header";
 import { Icon } from "./components/Icons";
 import { ProcessScroller } from "./components/ProcessScroller";
 import { RotatingRole } from "./components/RotatingRole";
-import { Toolkit } from "./components/Toolkit";
+import { TiltCard } from "./components/TiltCard";
+import { ToolkitDrop } from "./components/ToolkitDrop";
 import { Portrait } from "./components/Visual";
 
 const external = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {});
@@ -30,10 +31,10 @@ function Avatar() {
   );
 }
 
-function Socials() {
+function Socials({ hide }: { hide?: string }) {
   return (
     <div className="socials">
-      {socials.map((s) => <a key={s.icon} href={s.href} {...external(s.href)} aria-label={s.label}><Icon name={s.icon} stroke={1.2} /></a>)}
+      {socials.filter((s) => s.icon !== hide).map((s) => <a key={s.icon} href={s.href} {...external(s.href)} aria-label={s.label}><Icon name={s.icon} stroke={1.2} /></a>)}
     </div>
   );
 }
@@ -79,29 +80,27 @@ export default function Home() {
       <Header />
       <main id="main">
         <section id="top" className="hero">
-          <svg className="hero-lines" viewBox="0 0 1440 870" preserveAspectRatio="none" fill="none" stroke="#fff" aria-hidden="true">
-            {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M${-60 + i * 112} 900Q${330 + i * 88} ${430 - i * 6} ${560 + i * 66} -40`} strokeWidth={2 + i * 0.6} />)}
-          </svg>
-          <div className="profile">
-            <Avatar />
-            <div><strong>{profile.name}</strong><p>{profile.role}</p><Socials /></div>
-          </div>
           <div className="hero-copy">
-            <p className="status">{profile.status}</p>
+            <p className="eyebrow">{profile.role} &amp; Frontend Developer</p>
             <h1>
-              <span>Hiii, I&apos;m {profile.firstName}!</span>
-              <span className="role-line">a <RotatingRole roles={profile.rotatingRoles} /></span>
-              {profile.location && <span>From {profile.location}.</span>}
+              <span>{profile.firstName}</span>
+              <span className="accent">{profile.name.replace(profile.firstName, "").trim()}.</span>
             </h1>
-            <p className="tagline">{profile.tagline}</p>
-            <ArrowButton href={profile.resumeUrl}>View My Resume</ArrowButton>
+            <p className="role-line">a <RotatingRole roles={profile.rotatingRoles} /></p>
+            <div className="hero-row">
+              <p className="tagline">{profile.tagline}</p>
+              <a href="#projects" className="explore">Explore<br />my work<span aria-hidden="true">↓</span></a>
+            </div>
+            <Socials hide="instagram" />
           </div>
+          <TiltCard />
+          <div className="hero-foot"><span>UI Design / UX Design / Frontend</span><a href="#projects">Scroll to discover ↓</a></div>
         </section>
         <Ticker />
 
         <section id="projects">
           <SectionTitle {...sections.projects} />
-          <FeaturedProjects projects={projects} />
+          <ProjectCarousel projects={projects} />
         </section>
 
         <section id="experience">
@@ -132,12 +131,34 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <Toolkit tools={tools} />
+          <ToolkitDrop tools={tools} />
         </section>
 
         <section id="about">
           <SectionTitle {...sections.about} />
           <ProcessScroller {...aiProcess} />
+          <div className="reality">
+            <h3>{aiReality.title}</h3>
+            <div className="reality-pair">
+              <div className="reality-fast">
+                <h4>Where AI makes me fast</h4>
+                <ul>{aiReality.fast.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
+              <div>
+                <h4>Where it slows me down</h4>
+                <ul>{aiReality.slow.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
+            </div>
+            <h4>Problems I face, and how I resolve them</h4>
+            <ol>
+              {aiReality.problems.map((p) => (
+                <li key={p.problem} className="reveal">
+                  <p><span>Problem</span>{p.problem}</p>
+                  <p><span>My fix</span>{p.fix}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
           <div className="about">
             <div>
               <h3>{about.intro}</h3>
@@ -150,7 +171,7 @@ export default function Home() {
         <Ticker />
       </main>
 
-      <footer>
+      <footer id="contact">
         <div className="footer-row"><p className="status">Open to new opportunities</p><a href="#top" className="to-top">Back to top <span><Icon name="up" /></span></a></div>
         <div className="footer-row contact">
           <svg className="footer-lines" viewBox="0 0 692 219" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
