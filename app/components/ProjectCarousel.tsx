@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { slugOf } from "../caseStudies";
 import type { Project } from "../content";
 import { Visual } from "./Visual";
 
@@ -13,6 +16,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const start = useRef<number | null>(null);
   const [active, setActive] = useState(0);
+  const router = useRouter();
   // Prototypes first, then the screen-only work.
   const ordered = [...projects.filter(isPrototype), ...projects.filter((p) => !isPrototype(p))];
   const last = ordered.length - 1;
@@ -59,6 +63,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
   };
 
   const project = ordered[active];
+  const page = project.name ? `/case-study/${slugOf(project.name)}` : null;
 
   return (
     <div ref={root} className="carousel" style={{ "--count": ordered.length } as CSSProperties}>
@@ -66,13 +71,13 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
         <p key={`name-${active}`} className="carousel-name" aria-hidden="true">{project.name ?? project.title}</p>
         <div className="carousel-stage" onPointerDown={(e) => { start.current = e.clientX; }} onPointerUp={up}>
           {ordered.map((p, i) => (
-            <button key={p.title} type="button" ref={(el) => { cards.current[i] = el; }} className="carousel-card" style={{ "--o": i, "--a": i } as CSSProperties} aria-label={p.title} aria-current={i === active || undefined} onClick={() => go(i)}>
+            <button key={p.title} type="button" ref={(el) => { cards.current[i] = el; }} className="carousel-card" style={{ "--o": i, "--a": i } as CSSProperties} aria-label={p.title} aria-current={i === active || undefined} onClick={() => (i === active && p.name ? router.push(`/case-study/${slugOf(p.name)}`) : go(i))}>
               <Visual kind={p.visual} image={p.image} alt={p.title} />
             </button>
           ))}
         </div>
         <div key={active} className="carousel-info" aria-live="polite">
-          <p className="carousel-tags"><span>{isPrototype(project) ? "▶ Clickable Prototype" : "UI Design"}</span>{project.category}</p>
+          <p className="carousel-tags">{!isPrototype(project) && <span>UI Design</span>}{page && <Link href={page} className="button carousel-case">Case Study →</Link>}{project.category}</p>
           <h3>{project.title}</h3>
           {project.description && <p className="carousel-text">{project.description}</p>}
           {project.scope && <ul>{project.scope.map((s) => <li key={s}>{s}</li>)}</ul>}

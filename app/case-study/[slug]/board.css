@@ -1,0 +1,63 @@
+/* The case study board, in the portfolio theme (dark + lime). */
+.board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 80px; overflow: hidden; padding: 56px clamp(20px, 5vw, 56px) 72px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); color: var(--ink); font-size: 14px; line-height: 1.6; --accent: var(--lime); }
+.board p, .board .dots { color: var(--soft-text); }
+.board p b { color: var(--ink); }
+.board h1, .board h2 { font-family: var(--font-archivo), sans-serif; text-transform: uppercase; }
+.board p { margin: 0 0 10px; }
+.board ul, .board ol { margin: 0; padding: 0; list-style: none; }
+.board h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: clamp(19px, 3vw, 26px); font-weight: 800; color: var(--accent); }
+.board h2 i { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 7px; background: var(--accent); color: #111; }
+.board h2 svg { width: 24px; height: 24px; }
+.board h3 { margin: 18px 0 12px; font-size: 17px; }
+.board .dots { margin-bottom: 14px; padding-left: 16px; list-style: disc; }
+
+.swoosh { position: absolute; right: -80px; width: 75%; height: 150px; background: var(--accent); pointer-events: none; }
+.swoosh.top { top: -70px; border-radius: 0 0 0 100%; rotate: 5deg; }
+.swoosh.mid { position: relative; justify-self: end; height: 46px; margin: -40px calc(-1 * clamp(20px, 5vw, 56px) - 20px) -40px 0; border-radius: 0 0 0 100%; rotate: -8deg; }
+
+.board-head { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 28px; padding-top: 30px; }
+.board .kicker { margin-bottom: 40px; font-weight: 700; }
+.logo { display: grid; place-items: center; width: 82px; height: 82px; border-radius: 18px; background: var(--accent); color: #111; font-size: 46px; font-weight: 800; }
+.board h1 { margin: 10px 0 0; font-size: clamp(30px, 5vw, 44px); font-weight: 800; line-height: 1.1; text-transform: uppercase; color: var(--accent); }
+.board .tagline { margin-bottom: 34px; color: var(--accent); }
+.board dl { display: flex; flex-wrap: wrap; gap: 56px; margin: 24px 0 0; text-align: center; }
+.board dt { margin-bottom: 8px; font-weight: 700; }
+.board dd { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
+.board dd img { width: 34px; height: 34px; padding: 4px; border-radius: 8px; background: #fff; }
+
+.fan { display: flex; justify-content: center; align-items: center; }
+.fan[data-phone] img { width: 36%; height: auto; border-radius: 12% / 6%; filter: drop-shadow(0 16px 18px #0003); }
+.fan[data-phone] img + img { margin-left: -6%; }
+.fan[data-phone] img:first-child { rotate: -7deg; }
+.fan[data-phone] img:last-child { rotate: 7deg; }
+.fan[data-phone] img[data-main] { position: relative; z-index: 1; width: 42%; rotate: 0deg; }
+.fan:not([data-phone]) { flex-direction: column; gap: 14px; }
+.fan:not([data-phone]) img { width: 100%; height: auto; border-radius: 12px; filter: drop-shadow(0 16px 18px #0003); }
+.fan:not([data-phone]) img[data-main] { order: -1; }
+
+.split { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 40px; }
+.split.reverse { grid-template-columns: 1fr 180px; }
+.board-art { width: 100%; max-width: 220px; justify-self: center; }
+.trail { width: 100%; margin: -50px 0; }
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+
+.board .process { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; text-align: center; }
+.process li { position: relative; }
+.process li + li::before { content: "»"; position: absolute; top: 14px; left: -20px; font-size: 30px; font-weight: 800; }
+.process i { display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 12px; border: 2px solid var(--accent); border-radius: 50%; color: var(--accent); }
+.process svg { width: 36px; height: 36px; }
+.process b { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 500; }
+.process p { font-size: 12px; }
+
+.board .flow { display: flex; flex-wrap: wrap; gap: 8px; }
+.flow li { padding: 7px 16px; border: 2px solid var(--accent); border-radius: 99px; font-weight: 600; }
+.board .all { width: 100%; height: auto; margin-bottom: 18px; border-radius: 14px; }
+
+@media (max-width: 700px) {
+  .board { gap: 60px; }
+  .board-head, .split, .split.reverse, .features { grid-template-columns: minmax(0, 1fr); }
+  .board-art { max-width: 160px; }
+  .board .process { grid-template-columns: minmax(0, 1fr); }
+  .process li + li::before { display: none; }
+  .trail { margin: -30px 0; }
+}

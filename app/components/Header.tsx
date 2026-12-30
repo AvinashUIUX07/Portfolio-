@@ -1,19 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { nav, profile } from "../content";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-
-  // Every visit starts at the top, even if the address ends in #projects or the phone remembers an old position.
-  useEffect(() => {
-    history.scrollRestoration = "manual";
-    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, []);
 
   return (
     <header className="header" data-open={open}>

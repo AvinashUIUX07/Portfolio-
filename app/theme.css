@@ -282,3 +282,12 @@ footer { background: #0b0c0a; }
 .drop-ball[data-dim] > span { opacity: .22; }
 .drop-ball img, .drop-ball .icon { width: 36%; height: 36%; object-fit: contain; pointer-events: none; }
 .drop-ball small { font-size: clamp(9px, .9vw, 13px); font-weight: 800; }
+.carousel-tags .carousel-case { height: 32px; padding: 0 16px; font-size: 13px; }
+/* Phone: same small button as on desktop, in one line with the tags. */
+@media (max-width: 600px) {
+  .carousel-tags { flex-wrap: wrap; gap: 8px; font-size: 12px; white-space: nowrap; }
+  .carousel-tags span { padding: 5px 9px; font-size: 11px; }
+  .carousel-tags .carousel-case { height: 30px; padding: 0 12px; font-size: 12px; }
+}
+/* Very short screens: drop the skill chips so the arrows stay visible. */
+@media (max-width: 600px) and (max-height: 620px) { .carousel-info ul { display: none; } }
