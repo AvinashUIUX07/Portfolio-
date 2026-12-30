@@ -8,6 +8,8 @@ import type { Project } from "../content";
 import { Visual } from "./Visual";
 
 const isPrototype = (p: Project) => !!p.scope?.includes("Prototyping");
+// A project with its own page sets `href`; the others have a case study.
+const pageOf = (p: Project) => p.href ?? (p.name ? `/case-study/${slugOf(p.name)}` : null);
 const two = (n: number) => String(n).padStart(2, "0");
 
 /** The section stays pinned while scrolling turns a 3D row of projects. */
@@ -27,7 +29,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
       const box = root.current;
       if (!box) return;
       const distance = box.offsetHeight - window.innerHeight;
-      const at = Math.min(Math.max(-box.getBoundingClientRect().top / distance, 0), 1) * last;
+      const at = distance > 0 ? Math.min(Math.max(-box.getBoundingClientRect().top / distance, 0), 1) * last : 0;
       // --o is how far a card is from the middle: 0 is in front, -1 left, 1 right.
       cards.current.forEach((el, i) => {
         el?.style.setProperty("--o", (i - at).toFixed(3));
@@ -62,7 +64,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
   };
 
   const project = ordered[active];
-  const page = project.name ? `/case-study/${slugOf(project.name)}` : null;
+  const page = pageOf(project);
 
   return (
     <div ref={root} className="carousel" style={{ "--count": ordered.length } as CSSProperties}>
@@ -70,13 +72,13 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
         <p key={`name-${active}`} className="carousel-name" aria-hidden="true">{project.name ?? project.title}</p>
         <div className="carousel-stage" onPointerDown={(e) => { start.current = e.clientX; }} onPointerUp={up}>
           {ordered.map((p, i) => (
-            <button key={p.title} type="button" ref={(el) => { cards.current[i] = el; }} className="carousel-card" style={{ "--o": i, "--a": i } as CSSProperties} aria-label={p.title} aria-current={i === active || undefined} onClick={() => (i === active && p.name ? router.push(`/case-study/${slugOf(p.name)}`) : go(i))}>
+            <button key={p.title} type="button" ref={(el) => { cards.current[i] = el; }} className="carousel-card" style={{ "--o": i, "--a": i } as CSSProperties} aria-label={p.title} aria-current={i === active || undefined} onClick={() => { const to = pageOf(p); if (i === active && to) router.push(to); else go(i); }}>
               <Visual kind={p.visual} image={p.image} alt={p.title} />
             </button>
           ))}
         </div>
         <div key={active} className="carousel-info" aria-live="polite">
-          <p className="carousel-tags">{!isPrototype(project) && <span>UI Design</span>}{page && <Link href={page} className="button carousel-case">Case Study →</Link>}{project.category}</p>
+          <p className="carousel-tags">{!isPrototype(project) && !project.href && <span>UI Design</span>}{page && <Link href={page} className="button carousel-case">{project.href ? "View Design →" : "Case Study →"}</Link>}{project.category}</p>
           <h3>{project.title}</h3>
           {project.description && <p className="carousel-text">{project.description}</p>}
           {project.scope && <ul>{project.scope.map((s) => <li key={s}>{s}</li>)}</ul>}
