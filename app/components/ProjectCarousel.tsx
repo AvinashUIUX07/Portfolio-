@@ -17,8 +17,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
   const start = useRef<number | null>(null);
   const [active, setActive] = useState(0);
   const router = useRouter();
-  // Prototypes first, then the screen-only work.
-  const ordered = [...projects.filter(isPrototype), ...projects.filter((p) => !isPrototype(p))];
+  const ordered = projects;
   const last = ordered.length - 1;
 
   useEffect(() => {

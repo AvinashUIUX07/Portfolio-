@@ -291,3 +291,11 @@ footer { background: #0b0c0a; }
 }
 /* Very short screens: drop the skill chips so the arrows stay visible. */
 @media (max-width: 600px) and (max-height: 620px) { .carousel-info ul { display: none; } }
+
+/* Project categories */
+.project-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 32px var(--gutter) 0; }
+.project-tabs button { padding: 12px 22px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); color: var(--soft-text); font: inherit; font-weight: 700; cursor: pointer; transition: background .25s, color .25s; }
+.project-tabs button[aria-pressed="true"] { border-color: var(--lime); background: var(--lime); color: #111; }
+.coming-soon { display: grid; place-content: center; gap: 12px; min-height: 60svh; padding: 48px var(--gutter) 96px; text-align: center; }
+.coming-soon p { font-family: var(--font-archivo), sans-serif; font-size: clamp(40px, 8vw, 96px); font-weight: 900; line-height: 1; text-transform: uppercase; color: var(--lime); }
+.coming-soon span { color: var(--soft-text); }

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { about, aiProcess, aiReality, tools, experience, profile, projects, sections, socials, ticker } from "./content";
 import { CopyEmail } from "./components/CopyEmail";
 import { Cursor } from "./components/Cursor";
-import { ProjectCarousel } from "./components/ProjectCarousel";
+import { ProjectTabs } from "./components/ProjectTabs";
 import { Header } from "./components/Header";
 import { Icon } from "./components/Icons";
 import { ProcessScroller } from "./components/ProcessScroller";
@@ -100,7 +100,7 @@ export default function Home() {
 
         <section id="projects">
           <SectionTitle {...sections.projects} />
-          <ProjectCarousel projects={projects} />
+          <ProjectTabs projects={projects} />
         </section>
 
         <section id="experience">

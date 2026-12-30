@@ -294,7 +294,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "Brainwave.io": {
     screens: [{ image: "/case/brainwave-io/hero.jpg", title: "Hero", text: "Headline over a furnished room, with rooms to browse." }],
-    full: { image: "/case/brainwave-io/full.jpg", width: 1200, height: 4608, shown: 720 },
+    full: { image: "/case/brainwave-io/full.jpg", width: 1432, height: 5499, shown: 720 },
     problems: [
       { problem: "A large furniture range is hard to browse.", fix: "Added browsing by room." },
       { problem: "Shoppers need to trust a product before adding it to the cart.", fix: "Showed price, rating and customer reviews." },
