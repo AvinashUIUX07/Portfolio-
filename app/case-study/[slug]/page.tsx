@@ -47,7 +47,7 @@ async function Study({ params }: { params: Promise<{ slug: string }> }) {
       <>
         <Board project={project} study={study} story={study.story} detail={study.detail} />
         {study.prototype && (
-          <section className="sheet try">
+          <section className="sheet try" id="prototype">
             <h2>Prototype</h2>
             <div className={isApp ? "phone-frame" : "web-frame"}>
               <iframe src={study.prototype} title={`${project.name} clickable prototype`} loading="lazy" allow="fullscreen" />
@@ -84,7 +84,7 @@ async function Study({ params }: { params: Promise<{ slug: string }> }) {
         <p className="focus">This case study focuses on the <b>{project.name}</b> {kind}.</p>
       </section>
 
-      {project.image && (
+      {project.image && !study.full && (
         <div className="band">
           <Image src={project.image} alt={`All ${project.name} screens`} width={2400} height={1400} sizes="(max-width: 1000px) 140vw, 1300px" />
         </div>
@@ -105,7 +105,7 @@ async function Study({ params }: { params: Promise<{ slug: string }> }) {
         <ul className="case-colors">{study.colors.map((c) => <li key={c}><i style={{ background: c }} />{c}</li>)}</ul>
       </section>
 
-      {study.screens && (
+      {study.screens && !study.full && (
         <section>
           <h2>Key screens</h2>
           <div className="case-screens" data-phone={isApp || undefined}>
@@ -141,6 +141,14 @@ async function Study({ params }: { params: Promise<{ slug: string }> }) {
         <h2>Key problems and my solutions</h2>
         <ul className="case-cards">{study.problems.map((p) => <li key={p.problem}><b>{p.problem}</b><p>{p.fix}</p></li>)}</ul>
       </section>
+
+      {!study.prototype && study.full && (
+        <section>
+          <h2>Full UI design</h2>
+          {/* A small export is not stretched past twice its size. */}
+          <Image className="full-ui" style={{ maxWidth: study.full.width * 2 }} src={study.full.image} alt={`${project.name} full design`} width={study.full.width} height={study.full.height} sizes="(max-width: 1040px) 100vw, 900px" />
+        </section>
+      )}
 
       {nextLink}
     </article>

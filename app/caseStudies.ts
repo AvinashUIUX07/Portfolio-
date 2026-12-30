@@ -33,6 +33,10 @@ export type CaseStudy = {
   };
   /** DRAFT: written from the screens. Replace with the problems you really faced. */
   problems: { problem: string; fix: string }[];
+  /** Every design, uncut, shown instead of the project picture in the case study board. */
+  whole?: { image: string; width: number; height: number }[];
+  /** The whole UI, shown at the bottom of projects that have no prototype. */
+  full?: { image: string; width: number; height: number };
   /** Phone screens sit side by side; website screens are wide. */
   phone?: boolean;
 };
@@ -134,7 +138,162 @@ export const caseStudies: Record<string, CaseStudy> = {
       { image: "/case/vintale/collection.jpg", title: "Collection", text: "Bottles lined up with price and name for easy comparison." },
     ],
   },
+  Moon: {
+    whole: [
+      { image: "/case/moon/acai.jpg", width: 1100, height: 714 },
+      { image: "/case/moon/green.jpg", width: 1100, height: 714 },
+      { image: "/case/moon/kiwi.jpg", width: 1100, height: 714 },
+      { image: "/case/moon/berry.jpg", width: 1100, height: 714 },
+    ],
+    prototype: "https://embed.figma.com/proto/DnWJpHCVlvOiZ7yR1isA31/Wine-Website?node-id=471-11409&starting-point-node-id=471%3A8198&page-id=24%3A326&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&footer=false&embed-host=portfolio",
+    overview: "Moon is a smoothie bowl brand. Its website shows one bowl at a time, large, with the whole page taking the colour of that flavour.",
+    goal: "Make each bowl look fresh and let visitors compare flavours without leaving the screen.",
+    flow: ["Home", "Pick a bowl", "Page changes colour", "Read the description", "Explore specialties"],
+    colors: ["#dc74b5", "#9db363", "#e8ef7c", "#d77b95"],
+    screens: [
+      { image: "/case/moon/acai.jpg", title: "Acai Berry", text: "A magenta theme with the bowl as the main picture." },
+      { image: "/case/moon/green.jpg", title: "Green Berry Banana", text: "The same layout in green, so only the flavour changes." },
+      { image: "/case/moon/kiwi.jpg", title: "Kiwi Green", text: "A light lime theme with dark text." },
+      { image: "/case/moon/berry.jpg", title: "Mixed Berry", text: "A berry pink theme to match the raspberry base." },
+    ],
+    problems: [
+      { problem: "A list of bowls makes every flavour look the same.", fix: "Gave each bowl its own colour theme and a large photo." },
+      { problem: "Comparing bowls on separate pages takes many clicks.", fix: "Put four thumbnails on the same screen with a line under the chosen one." },
+    ],
+    story: {
+      tagline: "One bowl, one colour",
+      intro: "Food websites often make it hard to feel the flavour before ordering:",
+      pains: ["Small photos hide the ingredients.", "Every item is shown in the same plain style.", "Switching between items means loading new pages."],
+      leads: ["Less appetite appeal", "Slow comparison", "A brand that is easy to forget"],
+      solution: "Moon turns the whole screen into the chosen flavour and switches bowls in one click.",
+      features: [
+        { title: "Flavour Themes", points: ["Background colour matches the bowl", "One layout for every flavour"] },
+        { title: "Bowl Picker", points: ["Four round thumbnails", "A line marks the chosen bowl"] },
+        { title: "Hero", points: ["Large flavour name", "Short description of ingredients"] },
+        { title: "Navigation", points: ["Home, Specialties, About Us, Contact", "Logo built around a fruit shape"] },
+      ],
+    },
+    detail: {
+      breakdown: [["Product", "Smoothie bowl brand website."], ["Platform", "Website."], ["My work", "Web, UI and visual design, and prototype."], ["Main task", "Show each bowl and let visitors switch between them."]],
+      users: ["Visitors choosing a bowl by taste.", "Health minded people checking ingredients.", "New visitors meeting the brand."],
+      product: ["Four flavours share one layout.", "Colour is the main sign of which bowl is open.", "Ingredients are written under each name."],
+      takeaways: ["Colour can carry a flavour quickly.", "A fixed layout makes switching feel smooth.", "Text colour has to be checked on every background."],
+      meeting: [],
+    },
+  },
+  Valence: {
+    whole: [
+      { image: "/case/valence/all/01.jpg", width: 402, height: 848 },
+      { image: "/case/valence/all/02.jpg", width: 402, height: 953 },
+      { image: "/case/valence/all/03.jpg", width: 402, height: 953 },
+      { image: "/case/valence/all/04.jpg", width: 402, height: 3482 },
+      { image: "/case/valence/all/05.jpg", width: 402, height: 2172 },
+      { image: "/case/valence/all/18.jpg", width: 402, height: 2172 },
+      { image: "/case/valence/all/06.jpg", width: 402, height: 2172 },
+      { image: "/case/valence/all/07.jpg", width: 402, height: 2172 },
+      { image: "/case/valence/all/08.jpg", width: 402, height: 2172 },
+      { image: "/case/valence/all/09.jpg", width: 402, height: 2172 },
+      { image: "/case/valence/all/10.jpg", width: 402, height: 2172 },
+      { image: "/case/valence/all/11.jpg", width: 402, height: 2172 },
+      { image: "/case/valence/all/12.jpg", width: 402, height: 821 },
+      { image: "/case/valence/all/13.jpg", width: 402, height: 2754 },
+      { image: "/case/valence/all/14.jpg", width: 402, height: 2081 },
+      { image: "/case/valence/all/15.jpg", width: 402, height: 953 },
+      { image: "/case/valence/all/16.jpg", width: 402, height: 1232 },
+      { image: "/case/valence/all/17.jpg", width: 402, height: 2272 },
+    ],
+    prototype: "https://embed.figma.com/proto/DnWJpHCVlvOiZ7yR1isA31/Wine-Website?node-id=471-13535&starting-point-node-id=471%3A8198&page-id=24%3A326&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&footer=false&embed-host=portfolio",
+    overview: "Valence is a fashion shopping app. Large photos, a serif logo and a black and white interface keep the attention on the clothes.",
+    goal: "Make buying clothes on a phone feel like reading a fashion magazine, while the path to checkout stays clear.",
+    flow: ["Splash", "Sign in or guest", "Discover", "Shop", "Product", "Shopping bag", "Checkout"],
+    colors: ["#000000", "#ffffff", "#f9f7f7", "#8a8a8a"],
+    phone: true,
+    screens: [
+      { image: "/case/valence/home.jpg", title: "Discover", text: "A seasonal story up front, with one clear button to new arrivals." },
+      { image: "/case/valence/shop.jpg", title: "Shop", text: "Category chips, filter and sort above a two column product grid." },
+      { image: "/case/valence/product.jpg", title: "Product", text: "A large photo with more views in a strip below it." },
+      { image: "/case/valence/bag.jpg", title: "Shopping bag", text: "Change quantity or remove an item, with the subtotal at the end." },
+      { image: "/case/valence/checkout.jpg", title: "Checkout", text: "Shipping, payment and order summary with a visible step bar." },
+    ],
+    problems: [
+      { problem: "Busy shopping screens pull attention away from the clothes.", fix: "Used a black and white interface with large photos and plenty of space." },
+      { problem: "One photo is not enough to judge a garment.", fix: "Added a strip of extra views under the main photo." },
+      { problem: "Some people will not create an account just to look around.", fix: "Added Enter as Guest beside Sign In." },
+    ],
+    story: {
+      tagline: "Architectural tailoring",
+      intro: "Shopping for fashion on a phone often feels crowded and rushed:",
+      pains: ["Offers and colours compete with the products.", "One small photo hides fit and fabric.", "Checkout asks for a lot at once."],
+      leads: ["Less trust in the product", "Hesitation before buying", "Carts left unfinished"],
+      solution: "Valence gives each piece space like a magazine page and keeps buying in a few clear steps.",
+      features: [
+        { title: "Discover", points: ["Seasonal drop banner", "Trending pieces and seasonal picks"] },
+        { title: "Shop", points: ["Category chips, filter and sort", "Save to wishlist from the grid"] },
+        { title: "Product", points: ["Extra views, size picker and size guide", "Style With suggestions"] },
+        { title: "Bag and Checkout", points: ["Quantity control and subtotal", "Card or Apple Pay, with an order summary"] },
+      ],
+    },
+    detail: {
+      breakdown: [["Product", "Fashion shopping app."], ["Platform", "Phone."], ["My work", "UI design, visual design, user flows and prototype."], ["Main task", "Find a piece, pick a size and buy it."]],
+      users: ["Shoppers who care about how a brand looks and feels.", "People who want to inspect a piece before buying.", "Returning members who track their orders."],
+      product: ["Product pages share one layout.", "A bottom bar reaches Discover, Shop, Saved and Profile.", "Order history shows delivery status."],
+      takeaways: ["A quiet interface lets photography lead.", "A repeated product layout is quick to learn.", "Empty states, like the wishlist, need designing too."],
+      meeting: [],
+    },
+  },
+  Dealport: {
+    full: { image: "/case/dealport/full.jpg", width: 162, height: 512 },
+    overview: "Dealport is a marketplace website that brings many product categories and offers onto one home page.",
+    goal: "Help shoppers spot good deals quickly without the page feeling messy.",
+    flow: ["Sale banner", "Categories", "Trending products", "Best sellers", "Limited time deals", "Customer reviews"],
+    colors: ["#2f8f5b", "#0d3b3a", "#eaf7ea", "#ffffff"],
+    screens: [
+      { image: "/case/dealport/hero.jpg", title: "Hero", text: "Search, menu, sale banner and category picks." },
+      { image: "/case/dealport/trending.jpg", title: "Trending", text: "Product cards with rating, price and Add to Cart." },
+      { image: "/case/dealport/selling.jpg", title: "Best selling", text: "A grid of offer banners." },
+      { image: "/case/dealport/deals.jpg", title: "Limited time deals", text: "Discounted products in one row." },
+    ],
+    problems: [
+      { problem: "A marketplace has a lot to show on one page.", fix: "Split it into clearly titled sections with a View All button." },
+      { problem: "Deals can get lost among regular products.", fix: "Gave limited time deals their own row." },
+    ],
+  },
+  Slick: {
+    full: { image: "/case/slick/full.jpg", width: 1400, height: 4559 },
+    overview: "Slick is a sneaker store website that puts large shoe photos on a clean white layout.",
+    goal: "Make the shoes the focus and let visitors reach best sellers quickly.",
+    flow: ["Hero", "Store partners", "Popular products", "Campaign banner", "Best selling", "Customer reviews"],
+    colors: ["#000000", "#ffffff", "#ff8b93", "#f2f2f2"],
+    screens: [
+      { image: "/case/slick/hero.jpg", title: "Hero", text: "Headline, Shop Now and the featured shoe." },
+      { image: "/case/slick/popular.jpg", title: "Popular products", text: "A slider of trending shoes and a campaign banner." },
+      { image: "/case/slick/selling.jpg", title: "Best selling", text: "Cards with old and new price." },
+      { image: "/case/slick/reviews.jpg", title: "Reviews", text: "Customer ratings before the footer." },
+    ],
+    problems: [
+      { problem: "Shoppers want to see only shoes meant for them.", fix: "Added Man, Woman, Boy and Child tabs above best sellers." },
+      { problem: "A long product page can feel repetitive.", fix: "Broke it with a pink campaign banner and black brand strip." },
+    ],
+  },
+  "Pet-First": {
+    full: { image: "/case/pet-first/full.jpg", width: 1400, height: 4071 },
+    overview: "Pet-First is a pet care website that uses warm colours, hand drawn shapes and large pet photos.",
+    goal: "Feel friendly and trustworthy while helping owners find the right service.",
+    flow: ["Hero", "Pet categories", "Our services", "Pet parenting", "Customer reviews", "Subscribe"],
+    colors: ["#062f3f", "#ee5d04", "#fdbd10", "#189cab"],
+    screens: [
+      { image: "/case/pet-first/hero.jpg", title: "Hero", text: "A clear promise with Learn More and a large dog photo." },
+      { image: "/case/pet-first/services.jpg", title: "Categories and services", text: "Pet types and service cards." },
+      { image: "/case/pet-first/parenting.jpg", title: "Pet parenting", text: "Photo beside adoption, food and delivery points." },
+      { image: "/case/pet-first/reviews.jpg", title: "Reviews", text: "A customer photo with their words." },
+    ],
+    problems: [
+      { problem: "Pet services can look cold and clinical.", fix: "Used warm colours, doodles and real pet photos." },
+      { problem: "Many pet types are hard to list as text.", fix: "Showed them as round photos, with the chosen one enlarged." },
+    ],
+  },
   "Brainwave.io": {
+    full: { image: "/brainwave.png", width: 2400, height: 1400 },
     problems: [
       { problem: "A large furniture range is hard to browse.", fix: "Added browsing by room." },
       { problem: "Shoppers need to trust a product before adding it to the cart.", fix: "Showed price, rating and customer reviews." },
@@ -145,6 +304,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     colors: ["#4a3aef", "#161c2d", "#68d585", "#f4f7fa"],
   },
   Planto: {
+    full: { image: "/planto.webp", width: 1440, height: 840 },
     problems: [
       { problem: "Text and plants could get lost on a dark background.", fix: "Used a calm dark green with white text and a bright green accent." },
       { problem: "Popular plants were easy to miss.", fix: "Gave trending and top selling plants their own sections." },
@@ -155,6 +315,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     colors: ["#1b2316", "#3d8b37", "#ffffff"],
   },
   LankaStay: {
+    full: { image: "/xyz.png", width: 2400, height: 1400 },
     problems: [
       { problem: "Booking needs a lot of information from the guest.", fix: "Split it into steps: details, booking information, payment and confirmation." },
       { problem: "Guests, owners and admins need different things.", fix: "Designed separate screens and dashboards for them." },

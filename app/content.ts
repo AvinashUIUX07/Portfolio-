@@ -108,6 +108,22 @@ export const projects: Project[] = [
     cursor: { label: "View Prototype", color: "#c9244c" },
   },
   {
+    name: "Moon",
+    title: "Moon, a Smoothie Bowl Website Where the Whole Page Changes Colour with the Flavour",
+    tag: "Website Design", category: "Food Brand", visual: "shop", image: "/case/moon/berry.jpg",
+    description: "A website design for Moon, a smoothie bowl brand. Visitors pick a bowl from four thumbnails and the headline, description, large photo and background colour change with it.",
+    scope: ["Web Design", "UI Design", "Visual Design", "Prototyping"],
+    cursor: { label: "View Prototype", color: "#c90a84" },
+  },
+  {
+    name: "Valence",
+    title: "Valence, a Fashion Shopping App with an Editorial Black and White Look",
+    tag: "Mobile App", category: "Fashion Store", visual: "shop", image: "/valence.jpg",
+    description: "A mobile app design for a fashion label. Shoppers can browse the collection, open a product, pick a size, add it to the bag and check out, with a profile and order history.",
+    scope: ["UI Design", "Visual Design", "User Flows", "Prototyping"],
+    cursor: { label: "View Prototype", color: "#111111" },
+  },
+  {
     name: "Brainwave.io",
     title: "Brainwave.io, a Furniture and Interior Store Website",
     tag: "Website Design", category: "Furniture Store", visual: "dashboard", image: "/brainwave.png",
@@ -130,6 +146,30 @@ export const projects: Project[] = [
     description: "A website design for booking stays in Sri Lanka. Guests can search hotels, view details, book and pay in steps, while hotel owners and admins manage bookings from their own dashboards.",
     scope: ["Web Design", "UI Design", "Dashboard Design"],
     cursor: { label: "View Design", color: "#1a45f0" },
+  },
+  {
+    name: "Dealport",
+    title: "Dealport, a Deals and Shopping Marketplace Website",
+    tag: "Website Design", category: "Online Marketplace", visual: "website", image: "/case/dealport/hero.jpg",
+    description: "A home page design for a shopping marketplace. It has a sale banner, category picks, trending and best selling products, limited time deals and customer reviews.",
+    scope: ["Web Design", "UI Design", "Visual Design"],
+    cursor: { label: "View Design", color: "#2f8f5b" },
+  },
+  {
+    name: "Slick",
+    title: "Slick, a Sneaker Store Website with a Clean, Bold Layout",
+    tag: "Website Design", category: "Footwear Store", visual: "website", image: "/case/slick/hero.jpg",
+    description: "A website design for a sneaker brand, with a large product hero, popular shoes, a campaign banner, best sellers by type and customer reviews.",
+    scope: ["Web Design", "UI Design", "Visual Design"],
+    cursor: { label: "View Design", color: "#ff8b93" },
+  },
+  {
+    name: "Pet-First",
+    title: "Pet-First, a Playful Pet Care Website",
+    tag: "Website Design", category: "Pet Care", visual: "website", image: "/case/pet-first/hero.jpg",
+    description: "A website design for a pet care service, with pet categories, services, a pet parenting section, customer reviews and a newsletter sign up.",
+    scope: ["Web Design", "UI Design", "Visual Design"],
+    cursor: { label: "View Design", color: "#ee5d04" },
   },
 ];
 

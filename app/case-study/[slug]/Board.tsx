@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { aiUsed, type CaseStudy } from "../../caseStudies";
 import type { Project } from "../../content";
+import { Player } from "./Player";
 import "./board.css";
 
 const icons = {
@@ -22,26 +23,6 @@ const Title = ({ icon, children }: { icon: keyof typeof icons; children: ReactNo
   <h2><i><Icon name={icon} /></i>{children}</h2>
 );
 
-/** A simple drawing for the problem (question card) and the solution (puzzle). */
-const Art = ({ kind }: { kind: "question" | "puzzle" }) => (
-  <svg className="board-art" viewBox="0 0 200 200" aria-hidden="true">
-    <circle cx="100" cy="105" r="88" fill="var(--accent)" opacity=".1" />
-    {kind === "question" ? (
-      <>
-        <rect x="55" y="35" width="90" height="130" rx="10" fill="var(--panel)" stroke="var(--accent)" strokeWidth="6" />
-        <rect x="80" y="25" width="40" height="18" rx="5" fill="var(--accent)" />
-        <text x="100" y="105" textAnchor="middle" fontSize="56" fontWeight="800" fill="var(--accent)">?</text>
-        <path d="M75 128h50M75 145h35" stroke="var(--soft-text)" strokeWidth="7" strokeLinecap="round" />
-      </>
-    ) : (
-      <>
-        <path d="M45 55h45a12 12 0 1 1 20 0h45v45a12 12 0 1 0 0 20v45H45z" fill="var(--accent)" />
-        <path d="M45 110h110M100 55v110" stroke="var(--panel)" strokeWidth="4" />
-      </>
-    )}
-  </svg>
-);
-
 const Bullets = ({ items }: { items: string[] }) => <ul className="dots">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 
 type Props = {
@@ -53,25 +34,19 @@ type Props = {
 
 export function Board({ project, study, story, detail }: Props) {
   const phone = !!study.phone;
-  const [first, second, third] = study.screens ?? [];
-  // The main screen goes in the middle of the fan.
-  const fan = (third ? [second, first, third] : [second, first]).filter(Boolean);
-
   const steps = [
     { icon: "heart", name: "Empathize", text: "Thinking about what users need and where they get stuck." },
     { icon: "target", name: "Define", text: "Framing the key problem to solve." },
     { icon: "idea", name: "Ideate", text: "Sketching the flow and mapping the screens." },
     { icon: "brush", name: "Design", text: "Building wireframes, then final mockups in Figma." },
-    { icon: "test", name: "Test", text: "Clicking through the prototype and fixing confusing steps." },
+    { icon: "test", name: "Test", text: study.prototype ? "Clicking through the prototype and fixing confusing steps." : "Reviewing the screens and fixing confusing steps." },
   ] as const;
 
   return (
     <article className="board">
-      <span className="swoosh top" />
-
       <header className="board-head">
         <div>
-          <p className="kicker">UI/UX CASE STUDY</p>
+          <p className="kicker">UI/UX case study</p>
           <span className="logo">{project.name?.[0]}</span>
           <h1>{project.name}</h1>
           <p className="tagline">{story.tagline}</p>
@@ -85,13 +60,20 @@ export function Board({ project, study, story, detail }: Props) {
             {story.duration && <div><dt>Time duration</dt><dd>{story.duration}</dd></div>}
           </dl>
         </div>
-        <div className="fan" data-phone={phone || undefined}>
-          {fan.map((s) => <Image key={s.image} src={s.image} alt={`${project.name}: ${s.title}`} width={phone ? 414 : 1100} height={phone ? 867 : 702} sizes={phone ? "200px" : "(max-width: 700px) 90vw, 420px"} data-main={s === first || undefined} />)}
-        </div>
+        {study.screens && <Player screens={study.screens} phone={phone} name={project.name ?? project.title} />}
       </header>
 
-      <section className="split">
-        <Art kind="question" />
+      <ul className="glance" aria-label="Case study in short">
+        <li><small>The problem</small>{story.intro.replace(/:$/, ".")}</li>
+        <li><small>My solution</small>{story.solution}</li>
+        <li><small>My role</small>{project.scope?.join(", ")}</li>
+      </ul>
+
+      <nav className="jump" aria-label="Sections">
+        {[["problem", "Problem"], ["solution", "Solution"], ["process", "Process"], ["flow", "User flow"], ["screens", "Screens"], ...(study.prototype ? [["prototype", "▶ Prototype"]] : [])].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+      </nav>
+
+      <section id="problem">
         <div>
           <Title icon="problem">PROBLEM STATEMENT</Title>
           <p><b>{story.intro}</b></p>
@@ -101,26 +83,16 @@ export function Board({ project, study, story, detail }: Props) {
         </div>
       </section>
 
-      <svg className="trail" viewBox="0 0 600 140" aria-hidden="true">
-        <path d="M470 4C640 40 560 110 390 76S140 50 40 130" fill="none" stroke="var(--soft-text)" strokeWidth="2" strokeDasharray="8 8" />
-        <path d="M38 112l0 20 20-3" fill="none" stroke="var(--soft-text)" strokeWidth="2" />
-      </svg>
-
-      <section>
+      <section id="solution">
         <Title icon="idea">PROPOSED SOLUTION</Title>
         <p>{story.solution}</p>
-        <div className="split reverse">
           <div>
             <h3>Key Features:</h3>
             <div className="features">{story.features.map((f) => <div key={f.title}><b>{f.title}:</b><Bullets items={f.points} /></div>)}</div>
           </div>
-          <Art kind="puzzle" />
-        </div>
       </section>
 
-      <span className="swoosh mid" />
-
-      <section>
+      <section id="process">
         <Title icon="idea">DESIGN PROCESS</Title>
         <ol className="process">{steps.map((s) => <li key={s.name}><i><Icon name={s.icon} /></i><b>{s.name}</b><p>{s.text}</p></li>)}</ol>
       </section>
@@ -153,7 +125,15 @@ export function Board({ project, study, story, detail }: Props) {
 
       <section>
         <Title icon="problem">KEY PROBLEMS &amp; SOLUTIONS</Title>
-        <div className="features">{study.problems.map((p) => <div key={p.problem}><b>{p.problem}</b><p>{p.fix}</p></div>)}</div>
+        <ul className="pairs">
+          {study.problems.map((p) => (
+            <li key={p.problem}>
+              <div><small>Problem</small><p>{p.problem}</p></div>
+              <span aria-hidden="true">→</span>
+              <div className="fix"><small>Solution</small><p>{p.fix}</p></div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>
@@ -164,14 +144,18 @@ export function Board({ project, study, story, detail }: Props) {
         </div>
       </section>
 
-      <section>
+      <section id="flow">
         <Title icon="test">USER FLOW</Title>
         <ol className="flow">{study.flow.map((step) => <li key={step}>{step}</li>)}</ol>
       </section>
 
-      <section>
+      <section id="screens">
         <Title icon="brush">DESIGN SCREENS</Title>
-        {project.image && <Image className="all" src={project.image} alt={`All ${project.name} screens`} width={2400} height={1400} sizes="(max-width: 1000px) 100vw, 900px" />}
+        {study.whole ? (
+          <div className="whole" data-phone={phone || undefined}>
+            {study.whole.map((w, i) => <Image key={w.image} src={w.image} alt={`${project.name} design ${i + 1}`} width={w.width} height={w.height} sizes={phone ? "(max-width: 700px) 45vw, 280px" : "(max-width: 1040px) 100vw, 900px"} />)}
+          </div>
+        ) : project.image && <Image className="all" src={project.image} alt={`All ${project.name} screens`} width={2400} height={1400} sizes="(max-width: 1000px) 100vw, 900px" />}
       </section>
     </article>
   );
