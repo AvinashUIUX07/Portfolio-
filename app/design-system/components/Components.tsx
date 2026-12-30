@@ -8,13 +8,13 @@ const paths = {
   home: "M4 11l8-7 8 7v9H4z", user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 4-6 8-6s8 2 8 6", bell: "M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4",
   mail: "M4 6h16v12H4zM4 7l8 6 8-6", calendar: "M5 6h14v14H5zM5 10h14M9 3v4M15 3v4", upload: "M12 16V5M7 10l5-5 5 5M5 20h14", trash: "M5 7h14M10 4h4M7 7l1 13h8l1-13", gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2",
 };
-type IconName = keyof typeof paths;
-const Icon = ({ name }: { name: IconName }) => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>;
+export type IconName = keyof typeof paths;
+export const Icon = ({ name }: { name: IconName }) => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>;
 
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-const Spin = () => <i className="spin" />;
+export const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+export const Spin = () => <i className="spin" />;
 
-function Set({ name, count, wide, children }: { name: string; count: number; wide?: boolean; children: ReactNode }) {
+export function Set({ name, count, wide, children }: { name: string; count: number; wide?: boolean; children: ReactNode }) {
   return (
     <div className="set" data-wide={wide || undefined}>
       <h4>{name}<small>{count} variants</small></h4>
@@ -22,13 +22,13 @@ function Set({ name, count, wide, children }: { name: string; count: number; wid
     </div>
   );
 }
-const V = ({ label, children }: { label: string; children: ReactNode }) => <figure className="v">{children}<figcaption>{label}</figcaption></figure>;
+export const V = ({ label, children }: { label: string; children: ReactNode }) => <figure className="v">{children}<figcaption>{label}</figcaption></figure>;
 
-const Btn = ({ type = "primary", state = "default", size = "md", children = "Button" }: { type?: string; state?: string; size?: string; children?: ReactNode }) => (
+export const Btn = ({ type = "primary", state = "default", size = "md", children = "Button" }: { type?: string; state?: string; size?: string; children?: ReactNode }) => (
   <span className="b" data-type={type} data-state={state} data-size={size}>{state === "loading" ? <><Spin />Loading</> : children}</span>
 );
 
-const Input = ({ state = "default", size = "md", label, helper, lead, trail, value, placeholder = "Enter text" }: { state?: string; size?: string; label?: string; helper?: string; lead?: IconName; trail?: IconName; value?: string; placeholder?: string }) => (
+export const Input = ({ state = "default", size = "md", label, helper, lead, trail, value, placeholder = "Enter text" }: { state?: string; size?: string; label?: string; helper?: string; lead?: IconName; trail?: IconName; value?: string; placeholder?: string }) => (
   <div className="f" data-state={state}>
     {label && <label>{label}</label>}
     <div className="f-box" data-size={size}>{lead && <Icon name={lead} />}<span className={value ? "" : "ph"}>{value ?? placeholder}</span>{trail && <Icon name={trail} />}</div>
@@ -36,10 +36,10 @@ const Input = ({ state = "default", size = "md", label, helper, lead, trail, val
   </div>
 );
 
-const Avatar = ({ text = "AR", size = 36, tone = 0 }: { text?: string; size?: number; tone?: number }) => <span className="av" data-tone={tone} style={{ "--s": `${size}px` } as CSSProperties}>{text}</span>;
-const Badge = ({ tone = "primary", children }: { tone?: string; children: ReactNode }) => <span className="bdg" data-tone={tone}>{children}</span>;
-const Bars = ({ values, on = 4 }: { values: number[]; on?: number }) => <div className="bars">{values.map((v, i) => <i key={i} style={{ height: `${v}%` }} data-on={i === on || undefined} />)}</div>;
-const Progress = ({ value, tone = "primary" }: { value: number; tone?: string }) => <div className="pg" data-tone={tone}><i style={{ width: `${value}%` }} /></div>;
+export const Avatar = ({ text = "AR", size = 36, tone = 0 }: { text?: string; size?: number; tone?: number }) => <span className="av" data-tone={tone} style={{ "--s": `${size}px` } as CSSProperties}>{text}</span>;
+export const Badge = ({ tone = "primary", children }: { tone?: string; children: ReactNode }) => <span className="bdg" data-tone={tone}>{children}</span>;
+export const Bars = ({ values, on = 4 }: { values: number[]; on?: number }) => <div className="bars">{values.map((v, i) => <i key={i} style={{ height: `${v}%` }} data-on={i === on || undefined} />)}</div>;
+export const Progress = ({ value, tone = "primary" }: { value: number; tone?: string }) => <div className="pg" data-tone={tone}><i style={{ width: `${value}%` }} /></div>;
 
 const types = ["primary", "secondary", "outline", "ghost", "danger"];
 const states = ["default", "hover", "pressed", "disabled", "loading"];
@@ -51,12 +51,10 @@ const Side = ({ tone }: { tone?: "dark" | "mini" }) => (
   </div>
 );
 const Pages = ({ children }: { children: ReactNode }) => <div className="pages">{children}</div>;
-const Menu = ({ items }: { items: [IconName | null, string, boolean?][] }) => <div className="menu">{items.map(([icon, label, danger]) => <span key={label} data-danger={danger || undefined}>{icon && <Icon name={icon} />}{label}</span>)}</div>;
+export const Menu = ({ items }: { items: [IconName | null, string, boolean?][] }) => <div className="menu">{items.map(([icon, label, danger]) => <span key={label} data-danger={danger || undefined}>{icon && <Icon name={icon} />}{label}</span>)}</div>;
 
-export function Components() {
-  return (
-    <div className="lib">
-      <h3>Buttons</h3>
+export const Buttons = () => (
+  <>
       <Set name="Button" count={types.length * states.length} wide>
         <div className="matrix">
           <b />{states.map((s) => <b key={s}>{cap(s)}</b>)}
@@ -65,8 +63,11 @@ export function Components() {
         <V label="Small"><Btn size="sm" /></V><V label="Medium"><Btn /></V><V label="Large"><Btn size="lg" /></V>
         <V label="Left icon"><Btn><Icon name="plus" />Button</Btn></V><V label="Right icon"><Btn>Button<Icon name="arrow" /></Btn></V><V label="Icon only"><Btn><Icon name="plus" /></Btn></V>
       </Set>
+  </>
+);
 
-      <h3>Input fields</h3>
+export const Inputs = () => (
+  <>
       <Set name="Input field" count={6} wide>
         <div className="grid3">
           <Input label="Default" helper="Helper text" />
@@ -81,8 +82,11 @@ export function Components() {
           <Input placeholder="Search" lead="search" /><Input placeholder="Number" value="24" trail="down" /><Input placeholder="Both icons" lead="user" trail="x" />
         </div>
       </Set>
+  </>
+);
 
-      <h3>Form components</h3>
+export const Forms = () => (
+  <>
       <Set name="Checkbox" count={4}>{["unchecked", "checked", "error", "disabled"].map((s) => <span key={s} className="choice" data-state={s}><i>{s === "checked" && <Icon name="check" />}</i>{cap(s)}</span>)}</Set>
       <Set name="Radio button" count={3}>{["unselected", "selected", "disabled"].map((s) => <span key={s} className="choice radio" data-state={s}><i />{cap(s)}</span>)}</Set>
       <Set name="Toggle switch" count={2}><V label="Off"><span className="tg" /></V><V label="On"><span className="tg" data-on /></V></Set>
@@ -110,8 +114,11 @@ export function Components() {
         <div className="drop" data-tone="success"><Icon name="check" />cover.png uploaded</div>
         <div className="drop" data-tone="error"><Icon name="x" />File is too large</div>
       </Set>
+  </>
+);
 
-      <h3>Navigation</h3>
+export const Navigation = () => (
+  <>
       <Set name="Navbar" count={3} wide>
         <Nav><span>Home</span><span>Projects</span><Btn size="sm">Sign in</Btn></Nav>
         <Nav><Input size="sm" lead="search" placeholder="Search" /><Avatar size={30} /></Nav>
@@ -134,8 +141,11 @@ export function Components() {
         <Menu items={[["user", "Profile"], ["gear", "Settings"], ["mail", "Messages"]]} />
         <Menu items={[["plus", "Duplicate"], ["upload", "Export"], ["trash", "Delete", true]]} />
       </Set>
+  </>
+);
 
-      <h3>Cards</h3>
+export const Cards = () => (
+  <>
       <Set name="Basic card" count={3}>
         <div className="card"><b>Plain card</b><p>A title and a short line of text.</p></div>
         <div className="card"><div className="media" /><b>With image</b><p>An image above the text.</p></div>
@@ -168,8 +178,11 @@ export function Components() {
         <div className="card row"><span className="dot"><Icon name="bell" /></span><div><b>Did you know?</b><p>Modes switch the whole theme.</p></div></div>
         <div className="card info"><b>Tip</b><p>Name variables by their job, not their colour.</p></div>
       </Set>
+  </>
+);
 
-      <h3>Feedback</h3>
+export const Feedback = () => (
+  <>
       <Set name="Alert" count={4}>{[["info", "A new version is ready."], ["success", "Changes saved."], ["warning", "Storage is almost full."], ["error", "Upload failed."]].map(([t, m]) => <p key={t} className="alert" data-tone={t}>{m}</p>)}</Set>
       <Set name="Toast" count={4}>{[["info", "Sync started"], ["success", "Task created"], ["warning", "You are offline"], ["error", "Could not send"]].map(([t, m]) => <div key={t} className="toast" data-tone={t}><i />{m}<Icon name="x" /></div>)}</Set>
       <Set name="Modal" count={3} wide>
@@ -187,8 +200,11 @@ export function Components() {
         <div className="sk row"><i className="round" /><div><i /><i /></div></div>
         <div className="sk"><i className="block" /><i /><i /></div>
       </Set>
+  </>
+);
 
-      <h3>Other components</h3>
+export const Others = () => (
+  <>
       <Set name="Avatar" count={5}>{[24, 32, 40, 48, 56].map((s, i) => <Avatar key={s} size={s} tone={i % 3} />)}</Set>
       <Set name="Avatar group" count={3}>
         {[3, 4, 5].map((n) => <div key={n} className="group">{["AR", "KM", "SN", "DP", "+6"].slice(5 - n).map((t, i) => <Avatar key={t} text={t} tone={i % 3} />)}</div>)}
@@ -214,6 +230,19 @@ export function Components() {
       <Set name="Stepper" count={3} wide>
         {[0, 1, 2].map((at) => <ol key={at} className="stepper">{["Account", "Profile", "Done"].map((s, i) => <li key={s} data-state={i < at ? "done" : i === at ? "now" : "next"}><i>{i < at ? <Icon name="check" /> : i + 1}</i>{s}</li>)}</ol>)}
       </Set>
+  </>
+);
+
+export function Components() {
+  return (
+    <div className="lib">
+      <h3>Buttons</h3><Buttons />
+      <h3>Input fields</h3><Inputs />
+      <h3>Form components</h3><Forms />
+      <h3>Navigation</h3><Navigation />
+      <h3>Cards</h3><Cards />
+      <h3>Feedback</h3><Feedback />
+      <h3>Other components</h3><Others />
     </div>
   );
 }
