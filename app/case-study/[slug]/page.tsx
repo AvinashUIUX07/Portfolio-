@@ -145,8 +145,8 @@ async function Study({ params }: { params: Promise<{ slug: string }> }) {
       {!study.prototype && study.full && (
         <section>
           <h2>Full UI design</h2>
-          {/* A small export is not stretched past twice its size. */}
-          <Image className="full-ui" style={{ maxWidth: study.full.width * 2 }} src={study.full.image} alt={`${project.name} full design`} width={study.full.width} height={study.full.height} sizes="(max-width: 1040px) 100vw, 900px" />
+          {/* Served as the original file, so it is not compressed again. A small export is not stretched past twice its size. */}
+          <Image className="full-ui" style={{ maxWidth: study.full.shown ?? study.full.width * 2 }} src={study.full.image} alt={`${project.name} full design`} width={study.full.width} height={study.full.height} unoptimized />
         </section>
       )}
 

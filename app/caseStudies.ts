@@ -36,7 +36,7 @@ export type CaseStudy = {
   /** Every design, uncut, shown instead of the project picture in the case study board. */
   whole?: { image: string; width: number; height: number }[];
   /** The whole UI, shown at the bottom of projects that have no prototype. */
-  full?: { image: string; width: number; height: number };
+  full?: { image: string; width: number; height: number; /** Widest it is drawn, for small exports. */ shown?: number };
   /** Phone screens sit side by side; website screens are wide. */
   phone?: boolean;
 };
@@ -140,10 +140,10 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   Moon: {
     whole: [
-      { image: "/case/moon/acai.jpg", width: 1100, height: 714 },
-      { image: "/case/moon/green.jpg", width: 1100, height: 714 },
-      { image: "/case/moon/kiwi.jpg", width: 1100, height: 714 },
-      { image: "/case/moon/berry.jpg", width: 1100, height: 714 },
+      { image: "/case/moon/acai.jpg", width: 1512, height: 982 },
+      { image: "/case/moon/green.jpg", width: 1512, height: 982 },
+      { image: "/case/moon/kiwi.jpg", width: 1512, height: 982 },
+      { image: "/case/moon/berry.jpg", width: 1512, height: 982 },
     ],
     prototype: "https://embed.figma.com/proto/DnWJpHCVlvOiZ7yR1isA31/Wine-Website?node-id=471-11409&starting-point-node-id=471%3A8198&page-id=24%3A326&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&footer=false&embed-host=portfolio",
     overview: "Moon is a smoothie bowl brand. Its website shows one bowl at a time, large, with the whole page taking the colour of that flavour.",
@@ -259,7 +259,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   Slick: {
-    full: { image: "/case/slick/full.jpg", width: 1400, height: 4559 },
+    full: { image: "/case/slick/full.jpg", width: 2160, height: 7033 },
     overview: "Slick is a sneaker store website that puts large shoe photos on a clean white layout.",
     goal: "Make the shoes the focus and let visitors reach best sellers quickly.",
     flow: ["Hero", "Store partners", "Popular products", "Campaign banner", "Best selling", "Customer reviews"],
@@ -276,7 +276,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   "Pet-First": {
-    full: { image: "/case/pet-first/full.jpg", width: 1400, height: 4071 },
+    full: { image: "/case/pet-first/full.jpg", width: 2160, height: 6281 },
     overview: "Pet-First is a pet care website that uses warm colours, hand drawn shapes and large pet photos.",
     goal: "Feel friendly and trustworthy while helping owners find the right service.",
     flow: ["Hero", "Pet categories", "Our services", "Pet parenting", "Customer reviews", "Subscribe"],
@@ -293,7 +293,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   "Brainwave.io": {
-    full: { image: "/brainwave.png", width: 2400, height: 1400 },
+    screens: [{ image: "/case/brainwave-io/hero.jpg", title: "Hero", text: "Headline over a furnished room, with rooms to browse." }],
+    full: { image: "/case/brainwave-io/full.jpg", width: 1200, height: 4608, shown: 720 },
     problems: [
       { problem: "A large furniture range is hard to browse.", fix: "Added browsing by room." },
       { problem: "Shoppers need to trust a product before adding it to the cart.", fix: "Showed price, rating and customer reviews." },
@@ -304,7 +305,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     colors: ["#4a3aef", "#161c2d", "#68d585", "#f4f7fa"],
   },
   Planto: {
-    full: { image: "/planto.webp", width: 1440, height: 840 },
+    screens: [{ image: "/case/planto/hero.jpg", title: "Hero", text: "Headline, featured plant and Buy Now." }],
+    full: { image: "/case/planto/full.jpg", width: 1100, height: 4523 },
     problems: [
       { problem: "Text and plants could get lost on a dark background.", fix: "Used a calm dark green with white text and a bright green accent." },
       { problem: "Popular plants were easy to miss.", fix: "Gave trending and top selling plants their own sections." },
@@ -315,7 +317,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     colors: ["#1b2316", "#3d8b37", "#ffffff"],
   },
   LankaStay: {
-    full: { image: "/xyz.png", width: 2400, height: 1400 },
+    screens: [{ image: "/case/lankastay/hero.jpg", title: "Hero", text: "Search for a stay and see the most picked places." }],
+    full: { image: "/case/lankastay/full.jpg", width: 1100, height: 11179 },
     problems: [
       { problem: "Booking needs a lot of information from the guest.", fix: "Split it into steps: details, booking information, payment and confirmation." },
       { problem: "Guests, owners and admins need different things.", fix: "Designed separate screens and dashboards for them." },
