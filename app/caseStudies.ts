@@ -241,23 +241,6 @@ export const caseStudies: Record<string, CaseStudy> = {
       meeting: [],
     },
   },
-  Dealport: {
-    full: { image: "/case/dealport/full.jpg", width: 162, height: 512 },
-    overview: "Dealport is a marketplace website that brings many product categories and offers onto one home page.",
-    goal: "Help shoppers spot good deals quickly without the page feeling messy.",
-    flow: ["Sale banner", "Categories", "Trending products", "Best sellers", "Limited time deals", "Customer reviews"],
-    colors: ["#2f8f5b", "#0d3b3a", "#eaf7ea", "#ffffff"],
-    screens: [
-      { image: "/case/dealport/hero.jpg", title: "Hero", text: "Search, menu, sale banner and category picks." },
-      { image: "/case/dealport/trending.jpg", title: "Trending", text: "Product cards with rating, price and Add to Cart." },
-      { image: "/case/dealport/selling.jpg", title: "Best selling", text: "A grid of offer banners." },
-      { image: "/case/dealport/deals.jpg", title: "Limited time deals", text: "Discounted products in one row." },
-    ],
-    problems: [
-      { problem: "A marketplace has a lot to show on one page.", fix: "Split it into clearly titled sections with a View All button." },
-      { problem: "Deals can get lost among regular products.", fix: "Gave limited time deals their own row." },
-    ],
-  },
   Slick: {
     full: { image: "/case/slick/full.jpg", width: 2160, height: 7033 },
     overview: "Slick is a sneaker store website that puts large shoe photos on a clean white layout.",
@@ -303,18 +286,6 @@ export const caseStudies: Record<string, CaseStudy> = {
     goal: "Help visitors browse by room and move from a product to the cart easily.",
     flow: ["Hero", "Browse by room", "Products", "Add to cart", "Customer reviews"],
     colors: ["#4a3aef", "#161c2d", "#68d585", "#f4f7fa"],
-  },
-  Planto: {
-    screens: [{ image: "/case/planto/hero.jpg", title: "Hero", text: "Headline, featured plant and Buy Now." }],
-    full: { image: "/case/planto/full.jpg", width: 1100, height: 4523 },
-    problems: [
-      { problem: "Text and plants could get lost on a dark background.", fix: "Used a calm dark green with white text and a bright green accent." },
-      { problem: "Popular plants were easy to miss.", fix: "Gave trending and top selling plants their own sections." },
-    ],
-    overview: "A UI design for an online plant store in a calm dark theme.",
-    goal: "Let the plants stand out and make the popular ones easy to find.",
-    flow: ["Home", "Trending plants", "Top selling", "Customer reviews", "Newsletter"],
-    colors: ["#1b2316", "#3d8b37", "#ffffff"],
   },
   LankaStay: {
     screens: [{ image: "/case/lankastay/hero.jpg", title: "Hero", text: "Search for a stay and see the most picked places." }],

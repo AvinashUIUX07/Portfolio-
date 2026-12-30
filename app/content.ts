@@ -132,28 +132,12 @@ export const projects: Project[] = [
     cursor: { label: "View Design", color: "#4a3aef" },
   },
   {
-    name: "Planto",
-    title: "Planto, a Plant Store Website UI in a Calm Dark Theme",
-    tag: "Website UI", category: "Plant Store", visual: "shop", image: "/planto.webp",
-    description: "A UI design for an online plant store. It covers the home page, trending and top-selling plants with prices, customer reviews and a footer with newsletter sign-up.",
-    scope: ["Web Design", "UI Design", "Visual Design"],
-    cursor: { label: "View Design", color: "#3d8b37" },
-  },
-  {
     name: "LankaStay",
     title: "LankaStay, a Hotel Booking Website with Owner and Admin Dashboards",
     tag: "Website Design", category: "Hotel Booking", visual: "darksite", image: "/xyz.png",
     description: "A website design for booking stays in Sri Lanka. Guests can search hotels, view details, book and pay in steps, while hotel owners and admins manage bookings from their own dashboards.",
     scope: ["Web Design", "UI Design", "Dashboard Design"],
     cursor: { label: "View Design", color: "#1a45f0" },
-  },
-  {
-    name: "Dealport",
-    title: "Dealport, a Deals and Shopping Marketplace Website",
-    tag: "Website Design", category: "Online Marketplace", visual: "website", image: "/case/dealport/hero.jpg",
-    description: "A home page design for a shopping marketplace. It has a sale banner, category picks, trending and best selling products, limited time deals and customer reviews.",
-    scope: ["Web Design", "UI Design", "Visual Design"],
-    cursor: { label: "View Design", color: "#2f8f5b" },
   },
   {
     name: "Slick",
