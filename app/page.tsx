@@ -10,7 +10,6 @@ import { ProcessScroller } from "./components/ProcessScroller";
 import { RotatingRole } from "./components/RotatingRole";
 import { TiltCard } from "./components/TiltCard";
 import { ToolkitDrop } from "./components/ToolkitDrop";
-import { Portrait } from "./components/Visual";
 
 const external = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {});
 
@@ -26,7 +25,7 @@ function Avatar() {
   return (
     <div className="avatar">
       <i /><i /><i />
-      <div><Portrait src={profile.avatar} alt={profile.name} sizes="180px" /></div>
+      <div><Image src={profile.avatar} alt={profile.name} fill sizes="180px" /></div>
     </div>
   );
 }
@@ -120,7 +119,7 @@ export default function Home() {
                 </div>
                 {job.images?.length ? (
                   <div className="job-images">
-                    {job.images.map((shot) => shot.image && <div key={shot.image}><Image src={shot.image} alt={shot.alt} fill sizes="(max-width: 809px) 50vw, 340px" /></div>)}
+                    {job.images.map((shot) => <div key={shot.image}><Image src={shot.image} alt={shot.alt} fill sizes="(max-width: 809px) 50vw, 340px" /></div>)}
                   </div>
                 ) : (
                   <div className="job-art" aria-hidden="true">
@@ -165,7 +164,7 @@ export default function Home() {
               {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
               <ArrowButton href={profile.resumeUrl}>View My Resume</ArrowButton>
             </div>
-            <div className="portrait reveal"><Portrait src={profile.portrait} alt={profile.name} sizes="(max-width: 809px) 100vw, 45vw" /></div>
+            <div className="portrait reveal"><Image src={profile.portrait} alt={profile.name} fill sizes="(max-width: 809px) 100vw, 45vw" /></div>
           </div>
         </section>
         <Ticker />

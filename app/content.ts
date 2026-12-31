@@ -4,27 +4,19 @@
 //  To use a real picture, put it in /public and set `image: "/my-file.jpg"`.
 // ─────────────────────────────────────────────────────────────
 
-export type VisualKind =
-  | "seller" | "homes" | "system" | "dashboard" | "shop" | "darksite"
-  | "animation" | "prototype" | "website" | "verify";
-
 export type Project = {
-  /** Short label for the Featured Projects index. */
+  /** Short name, also used for the case study address. */
   name?: string;
   title: string;
   tag?: string;
   category?: string;
   description?: string;
   scope?: string[];
-  /** Placeholder artwork, used until `image` is set. */
-  visual: VisualKind;
-  image?: string;
+  image: string;
   href?: string;
-  /** The large circle that follows the cursor. */
-  cursor: { label: string; color: string; dark?: boolean; icon?: "arrow" | "clock" | "lock" };
 };
 
-export type Photo = { image?: string; alt: string };
+export type Photo = { image: string; alt: string };
 
 export const profile = {
   firstName: "Avinash",
@@ -38,8 +30,8 @@ export const profile = {
   email: "avinashnalawade2004@gmail.com",
   phone: "9137272180",
   resumeUrl: "https://drive.google.com/file/d/1hR1pksT58VyxCVHXi6f1xU8Ztnp9weub/view?usp=sharing",
-  avatar: "/profile-bw.jpg" as string | undefined,
-  portrait: "/profile-bw.jpg" as string | undefined,
+  avatar: "/profile-bw.jpg",
+  portrait: "/profile-bw.jpg",
   copyrightYear: 2026,
 };
 
@@ -86,74 +78,65 @@ export const projects: Project[] = [
   {
     name: "Crave",
     title: "Designed Crave, a Food Delivery App, from Sign Up to Live Order Tracking",
-    tag: "Mobile App", category: "Food Delivery", visual: "shop", image: "/screen.png",
+    tag: "Mobile App", category: "Food Delivery", image: "/screen.png",
     description: "Crave helps people find food by cuisine, explore restaurants and dishes, add them to the basket and follow the rider live on a map. I designed the screens and connected them into a clickable prototype, so the full ordering flow can be tried before development.",
     scope: ["UI Design", "UX Design", "User Flows", "Wireframing", "Prototyping"],
-    cursor: { label: "View Prototype", color: "#ff6b35" },
   },
   {
     name: "City Cabs",
     title: "City Cabs, a Short Ride Booking App UI Inspired by Rapido",
-    tag: "Mobile App", category: "Ride Booking", visual: "homes", image: "/rading app.png",
+    tag: "Mobile App", category: "Ride Booking", image: "/rading app.png",
     description: "A short app UI, partly modelled on the Rapido riding app. Sign up with a phone number, search where to go, pick a bike or cab and book the ride. The screens are connected with prototyping, so the flow can be clicked through.",
     scope: ["UI Design", "Prototyping"],
-    cursor: { label: "View Prototype", color: "#ff4141" },
   },
   {
     name: "Vintale",
     title: "Vintale, a Wine Store Website with a Bold, Editorial Look",
-    tag: "Website Design", category: "Online Wine Store", visual: "system", image: "/website.png",
+    tag: "Website Design", category: "Online Wine Store", image: "/website.png",
     description: "A website design for Vintale, a wine brand. It has a large hero with an offer, a collection of bottles with prices, the story behind the wine and quick highlights such as delivery, easy returns and secure payment.",
     scope: ["Web Design", "UI Design", "Visual Design", "Prototyping"],
-    cursor: { label: "View Prototype", color: "#c9244c" },
   },
   {
     name: "Moon",
     title: "Moon, a Smoothie Bowl Website Where the Whole Page Changes Colour with the Flavour",
-    tag: "Website Design", category: "Food Brand", visual: "shop", image: "/case/moon/berry.jpg",
+    tag: "Website Design", category: "Food Brand", image: "/case/moon/berry.jpg",
     description: "A website design for Moon, a smoothie bowl brand. Visitors pick a bowl from four thumbnails and the headline, description, large photo and background colour change with it.",
     scope: ["Web Design", "UI Design", "Visual Design", "Prototyping"],
-    cursor: { label: "View Prototype", color: "#c90a84" },
   },
   {
     name: "Valence",
     title: "Valence, a Fashion Shopping App with an Editorial Black and White Look",
-    tag: "Mobile App", category: "Fashion Store", visual: "shop", image: "/valence.jpg",
+    tag: "Mobile App", category: "Fashion Store", image: "/valence.jpg",
     description: "A mobile app design for a fashion label. Shoppers can browse the collection, open a product, pick a size, add it to the bag and check out, with a profile and order history.",
     scope: ["UI Design", "Visual Design", "User Flows", "Prototyping"],
-    cursor: { label: "View Prototype", color: "#111111" },
   },
   {
     name: "Brainwave.io",
     title: "Brainwave.io, a Furniture and Interior Store Website",
-    tag: "Website Design", category: "Furniture Store", visual: "dashboard", image: "/brainwave.png",
+    tag: "Website Design", category: "Furniture Store", image: "/brainwave.png",
     description: "A website design for a furniture and interior store. Visitors can browse by room, explore products with prices and ratings, add them to the cart and read customer reviews.",
     scope: ["Web Design", "UI Design", "Visual Design"],
-    cursor: { label: "View Design", color: "#4a3aef" },
   },
   {
     name: "LankaStay",
     title: "LankaStay, a Hotel Booking Website with Owner and Admin Dashboards",
-    tag: "Website Design", category: "Hotel Booking", visual: "darksite", image: "/xyz.png",
+    tag: "Website Design", category: "Hotel Booking", image: "/xyz.png",
     description: "A website design for booking stays in Sri Lanka. Guests can search hotels, view details, book and pay in steps, while hotel owners and admins manage bookings from their own dashboards.",
     scope: ["Web Design", "UI Design", "Dashboard Design"],
-    cursor: { label: "View Design", color: "#1a45f0" },
   },
   {
     name: "Slick",
     title: "Slick, a Sneaker Store Website with a Clean, Bold Layout",
-    tag: "Website Design", category: "Footwear Store", visual: "website", image: "/case/slick/hero.jpg",
+    tag: "Website Design", category: "Footwear Store", image: "/case/slick/hero.jpg",
     description: "A website design for a sneaker brand, with a large product hero, popular shoes, a campaign banner, best sellers by type and customer reviews.",
     scope: ["Web Design", "UI Design", "Visual Design"],
-    cursor: { label: "View Design", color: "#ff8b93" },
   },
   {
     name: "Pet-First",
     title: "Pet-First, a Playful Pet Care Website",
-    tag: "Website Design", category: "Pet Care", visual: "website", image: "/case/pet-first/hero.jpg",
+    tag: "Website Design", category: "Pet Care", image: "/case/pet-first/hero.jpg",
     description: "A website design for a pet care service, with pet categories, services, a pet parenting section, customer reviews and a newsletter sign up.",
     scope: ["Web Design", "UI Design", "Visual Design"],
-    cursor: { label: "View Design", color: "#ee5d04" },
   },
 ];
 

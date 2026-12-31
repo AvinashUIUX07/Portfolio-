@@ -22,11 +22,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 // The back link shows at once; the part that depends on the URL streams in under it.
 export default function Page({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <main className="case">
+    <main id="top" className="case">
       <Link href="/#projects" className="case-back">← Back to projects</Link>
       <Suspense fallback={<p>Loading case study…</p>}>
         <Study params={params} />
       </Suspense>
+      <a href="#top" className="to-top case-top">Back to top <span aria-hidden="true">↑</span></a>
     </main>
   );
 }

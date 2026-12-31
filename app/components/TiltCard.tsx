@@ -25,7 +25,7 @@ export function TiltCard() {
         <i className="card-back" /><i className="card-back" />
         <figure className="card-front">
           <div className="card-label"><b>{profile.initials.split("").join("/")}</b><small>Visual<br />Creative</small></div>
-          <div className="card-photo">{profile.portrait && <Image src={profile.portrait} alt={profile.name} fill loading="eager" sizes="(max-width: 1100px) 80vw, 380px" />}</div>
+          <div className="card-photo"><Image src={profile.portrait} alt={profile.name} fill loading="eager" sizes="(max-width: 1100px) 80vw, 380px" /></div>
           <figcaption>{profile.name}</figcaption>
         </figure>
         <i className="ring" /><i className="ring" />
