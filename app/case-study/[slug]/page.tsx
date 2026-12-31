@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { aiUsed, caseStudies, slugOf, toolsUsed } from "../../caseStudies";
 import { projects } from "../../content";
+import { BackLink } from "./BackLink";
 import { Board } from "./Board";
 import "./case.css";
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default function Page({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <main id="top" className="case">
-      <Link href="/#projects" className="case-back">← Back to projects</Link>
+      <BackLink />
       <Suspense fallback={<p>Loading case study…</p>}>
         <Study params={params} />
       </Suspense>

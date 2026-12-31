@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import type { Project } from "../content";
+import { SPOT } from "../spot";
 import { ProjectGallery } from "./ProjectGallery";
 
 const tabs = ["Website", "App", "Wireframe", "System Design"];
-// Where the visitor was when they opened a project.
-const SPOT = "project-spot";
 
 // The order websites are shown in. Any not listed follow in the order of content.ts.
 const websiteOrder = ["Vintale", "Slick", "Pet-First", "LankaStay", "Brainwave.io"];
@@ -37,20 +36,26 @@ export function ProjectTabs({ projects }: { projects: Project[] }) {
 
   const pick = (t: string) => { setTab(t); setOpen(0); };
 
-  // Coming back from a project, return to the same category and card.
-  useEffect(() => {
+  // Coming back from a project: same category, project and position, set before anything is painted.
+  const back = useRef<number | null>(null);
+  const [restore, setRestore] = useState(0);
+  useLayoutEffect(() => {
     const saved = sessionStorage.getItem(SPOT);
     if (!saved) return;
     const spot: { tab: string; open: number; y: number } = JSON.parse(saved);
-    // Waits for the router's own jump to #projects, then overrides it.
-    const timer = setTimeout(() => {
-      setTab(spot.tab);
-      setOpen(spot.open);
-      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: spot.y, behavior: "instant" })));
-      sessionStorage.removeItem(SPOT);
-    }, 60);
-    return () => clearTimeout(timer);
+    back.current = spot.y;
+    // sessionStorage only exists in the browser, and this must be applied before the first paint.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTab(spot.tab);
+    setOpen(spot.open);
+    setRestore((n) => n + 1);
   }, []);
+  useLayoutEffect(() => {
+    if (!restore || back.current === null) return;
+    window.scrollTo({ top: back.current, behavior: "instant" });
+    back.current = null;
+    sessionStorage.removeItem(SPOT);
+  }, [restore]);
   const remember = () => sessionStorage.setItem(SPOT, JSON.stringify({ tab, open, y: window.scrollY }));
 
   return (
@@ -60,7 +65,7 @@ export function ProjectTabs({ projects }: { projects: Project[] }) {
           {tabs.map((t) => (
             <button key={t} type="button" aria-pressed={t === tab} onClick={() => pick(t)}>
               {t === tab && <motion.i layoutId="tab-pill" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
-              <span>{t}<small>{listOf(t).length || "Soon"}</small></span>
+              <span>{t}{!listOf(t).length && <small>Soon</small>}</span>
             </button>
           ))}
         </div>
