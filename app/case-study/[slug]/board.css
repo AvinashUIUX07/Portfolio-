@@ -78,10 +78,14 @@
 @media (max-width: 700px) {
   .board .glance, .pairs li { grid-template-columns: minmax(0, 1fr); }
   .pairs span { justify-self: center; rotate: 90deg; }
-  .jump { justify-self: stretch; }
+  /* All section links stay visible: two rows of three instead of one row that gets cut off. */
+  .jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-self: stretch; border-radius: 22px; text-align: center; }
+  .jump a { padding-inline: 4px; }
 }
 
 .board > section { scroll-margin-top: 80px; }
+/* The two-row bar on phones is taller. */
+@media (max-width: 700px) { .board > section { scroll-margin-top: 112px; } }
 
 /* The prototype player: the one thing on the page that moves by itself. */
 .player { display: grid; justify-items: center; gap: 16px; min-width: 0; }
