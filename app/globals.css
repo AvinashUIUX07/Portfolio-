@@ -324,3 +324,18 @@ footer .brand { box-shadow: 0 0 0 1px #555; }
   .job-now { padding: 2px 8px; }
   .job .job-art { min-height: 34px; }
 }
+
+/* Phones: shorter "How I use AI" cards */
+@media (max-width: 809px) {
+  .process-pin > ol > li { min-height: 370px; padding: 24px; border-radius: 22px; }
+  .process-pin > ol > li > b { top: 14px; right: 20px; font-size: 56px; }
+  .process-pin > ol > li > span { padding: 5px 11px; font-size: 11px; }
+  .process h4 { margin-top: 14px; font-size: 25px; }
+  .process-pin > ol > li > p { margin-top: 8px; font-size: 15.5px; line-height: 1.45; }
+  .process li > ol { gap: 5px; margin-top: 10px; padding-top: 10px; font-size: 14px; line-height: 1.4; }
+  .process li > ol li { padding-left: 20px; }
+  .process ul { gap: 6px; margin-top: 12px; }
+  .process ul li { min-height: 34px; gap: 6px; padding: 4px 12px 4px 5px; font-size: 13px; }
+  .process ul i { width: 22px; height: 22px; }
+  .process ul img { width: 14px; height: 14px; }
+}
