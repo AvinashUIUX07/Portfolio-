@@ -27,14 +27,14 @@ const rank = (p: Project) => {
 
 export function ProjectTabs({ projects }: { projects: Project[] }) {
   const [tab, setTab] = useState(tabs[0]);
-  // The project that is open wide in the gallery.
-  const [open, setOpen] = useState(0);
+  // The project that is open wide in the gallery; -1 when all are closed.
+  const [open, setOpen] = useState(-1);
   // Wireframe has no work yet, so it says "Coming soon".
   const apps = projects.filter((p) => p.tag === "Mobile App");
   const listOf = (t: string) => t === "App" ? apps : t === "Website" ? projects.filter((p) => !apps.includes(p)).sort((a, b) => rank(a) - rank(b)) : t === "System Design" ? systems : [];
   const list = listOf(tab);
 
-  const pick = (t: string) => { setTab(t); setOpen(0); };
+  const pick = (t: string) => { setTab(t); setOpen(-1); };
 
   // Coming back from a project: same category, project and position, set before anything is painted.
   const back = useRef<number | null>(null);

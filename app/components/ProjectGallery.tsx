@@ -13,20 +13,21 @@ const two = (n: number) => String(n).padStart(2, "0");
 const ease = [0.22, 1, 0.36, 1] as const;
 const rise = { hidden: { opacity: 0, y: 28 }, shown: { opacity: 1, y: 0, transition: { duration: 0.5, ease } } };
 
-/** A row of strips: the one under the pointer opens wide. On phones the strips are stacked and open on tap. */
+/** A row of closed strips: the one under the pointer opens wide and closes again when the pointer leaves. On phones they are stacked and open on tap. */
 export function ProjectGallery({ projects, open, onOpen, onVisit }: {
   projects: Project[]; open: number; onOpen: (i: number) => void; onVisit: () => void;
 }) {
-  const go = (i: number) => onOpen((i + projects.length) % projects.length);
+  // With everything closed (-1), next starts at the first project and previous at the last.
+  const step = (by: 1 | -1) => onOpen(open < 0 ? (by > 0 ? 0 : projects.length - 1) : (open + by + projects.length) % projects.length);
   return (
     <div className="gallery">
-      <motion.ul initial="away" whileInView="here" viewport={{ once: true, amount: 0.2 }} transition={{ staggerChildren: 0.07 }}>
+      <motion.ul onPointerLeave={(e) => { if (e.pointerType === "mouse") onOpen(-1); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) onOpen(-1); }} initial="away" whileInView="here" viewport={{ once: true, amount: 0.2 }} transition={{ staggerChildren: 0.07 }}>
         {projects.map((p, i) => <Strip key={p.title} project={p} index={i} active={i === open} onOpen={onOpen} onVisit={onVisit} />)}
       </motion.ul>
       <div className="gallery-controls">
-        <button type="button" onClick={() => go(open - 1)} aria-label="Previous project">←</button>
-        <p aria-live="polite"><b>{two(open + 1)}</b> / {two(projects.length)}</p>
-        <button type="button" onClick={() => go(open + 1)} aria-label="Next project">→</button>
+        <button type="button" onClick={() => step(-1)} aria-label="Previous project">←</button>
+        <p aria-live="polite"><b>{open < 0 ? "–" : two(open + 1)}</b> / {two(projects.length)}</p>
+        <button type="button" onClick={() => step(1)} aria-label="Next project">→</button>
       </div>
     </div>
   );

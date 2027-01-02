@@ -110,12 +110,13 @@ main > .ticker { background: #fff; }
 .job-now { display: flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 99px; background: #eef0ff; color: var(--blue); font-size: 12px; font-weight: 700; }
 .job-now::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
 .job-role { margin-top: 2px; font-size: 15px; font-weight: 600; color: #6f6f78; }
-.job-headline { margin: 22px 0 18px; font-size: clamp(30px, 3.3vw, 48px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; }
-.job-points { display: grid; gap: 8px; list-style: none; padding: 0; font-size: 16px; line-height: 1.5; color: #555; }
+.job-headline { margin: 14px 0 0; font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; }
+.job-label { margin: 16px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+.job-points { display: grid; gap: 3px; list-style: none; padding: 0; font-size: 14.5px; line-height: 1.45; color: #555; }
 .job-points li { position: relative; padding-left: 22px; }
 .job-points li::before { content: "→"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
-.job-tools { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; padding: 0; list-style: none; }
-.job-tools li { padding: 5px 12px; border-radius: 99px; background: #f1f1f5; font-size: 13px; font-weight: 600; }
+.job-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.job-tools li { padding: 4px 10px; border-radius: 99px; background: #f1f1f5; font-size: 13px; font-weight: 600; }
 .job-art { position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 34px; border-radius: 18px; background: linear-gradient(145deg, #5d6bff, var(--blue) 55%, #0a168c); color: #fff; }
 .job:nth-child(2) .job-art { background: linear-gradient(145deg, #2c2c3a, #0d0d14); }
 .job:nth-child(3) .job-art { background: linear-gradient(145deg, #e8eaff, #b9c1ff); color: #10163f; }
@@ -257,7 +258,8 @@ footer .brand { box-shadow: 0 0 0 1px #555; }
   .job-art li { font-size: 16px; }
   .job-art li + li { border-top: 0; }
   .job-images { grid-auto-rows: 110px; grid-template-rows: none; gap: 8px; }
-  .job-points { gap: 4px; font-size: 14px; line-height: 1.4; }
+  .job-points { gap: 2px; font-size: 13px; line-height: 1.35; }
+  .job-label { margin: 10px 0 4px; font-size: 11px; }
   .arrow-button.small { height: 46px; font-size: 15px; padding: 0 9px 0 18px; }
   .about { gap: 48px; padding-block: 70px; }
   .about p { font-size: 17px; }
@@ -283,4 +285,9 @@ footer .brand { box-shadow: 0 0 0 1px #555; }
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
 
+}
+
+/* Small phones: cards are taller than the screen, so let them scroll instead of stacking */
+@media (max-width: 809px) and (max-height: 780px) {
+  .job { position: relative; top: 0; margin-bottom: 40px; }
 }

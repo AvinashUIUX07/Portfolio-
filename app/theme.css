@@ -62,6 +62,7 @@ main > .ticker { background: var(--lime); }
 /* Experience */
 .job { background: var(--panel); border-color: var(--line); box-shadow: 0 20px 50px rgb(0 0 0 / .5); }
 .job-headline { font-weight: 900; }
+.job-label { color: var(--lime); }
 .job-role, .job-points, .about p { color: var(--soft-text); }
 .job-now, .job-tools li { background: #ffffff12; }
 .job-art, .job:nth-child(2) .job-art, .job:nth-child(3) .job-art { background: var(--lime); color: #111; }

@@ -142,7 +142,7 @@ export const projects: Project[] = [
 
 /** Newest first. */
 export const experience: {
-  company: string; role: string; current?: boolean; headline: string; points: string[]; tools?: string[];
+  company: string; role: string; current?: boolean; headline: string; points: string[]; learned: string[]; tools?: string[];
   /** Big words on the coloured panel. */
   highlights: string[];
   /** Pictures of the work. When there are any, they replace the coloured panel. */
@@ -159,6 +159,11 @@ export const experience: {
       "Handle their design and frontend for both desktop and mobile views.",
       "I also work here as a vibe coder, using AI tools to design and build faster.",
     ],
+    learned: [
+      "Designing shopping journeys for real e-commerce stores.",
+      "Making one design work well on both desktop and mobile.",
+      "Working with WordPress on live websites.",
+    ],
     tools: ["Figma", "HTML", "CSS", "JavaScript", "React.js", "WordPress", "Photoshop", "Claude", "ChatGPT", "Gemini", "Stitch"],
     highlights: ["Macwala.com", "DevAudioVideo", "VIPfarm"],
   },
@@ -171,6 +176,11 @@ export const experience: {
       "Created the Saksham website.",
       "Worked on the Healio app.",
     ],
+    learned: [
+      "Taking a screen from Figma to working frontend code.",
+      "Designing for both a website and an app.",
+      "Using AI tools to move faster, while checking the result myself.",
+    ],
     tools: ["Figma", "Stitch", "Claude", "ChatGPT", "Gemini", "HTML", "CSS", "JavaScript", "React.js"],
     highlights: ["Saksham Website", "Healio App", "Vibe Coding"],
   },
@@ -182,6 +192,11 @@ export const experience: {
       "Internship as a UI/UX developer, at the meeting point of design and code.",
       "Worked with HTML, CSS, JavaScript and React.js.",
       "Used vanilla JavaScript for testing.",
+    ],
+    learned: [
+      "The basics of UI/UX and how design connects with code.",
+      "Building interfaces with React.js components.",
+      "Testing how a page behaves before calling it done.",
     ],
     tools: ["HTML", "CSS", "JavaScript", "React.js", "Vanilla JS"],
     highlights: ["UI", "UX", "Code"],

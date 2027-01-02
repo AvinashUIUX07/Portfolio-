@@ -114,7 +114,11 @@ export default function Home() {
                   </header>
                   <p className="job-role">{job.role}</p>
                   <p className="job-headline">{job.headline}</p>
+                  <h4 className="job-label">Projects &amp; work</h4>
                   <ul className="job-points">{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                  <h4 className="job-label">What I learned</h4>
+                  <ul className="job-points">{job.learned.map((point) => <li key={point}>{point}</li>)}</ul>
+                  {job.tools && <h4 className="job-label">Tools used</h4>}
                   {job.tools && <ul className="job-tools" aria-label="Tools used">{job.tools.map((t) => <li key={t}>{t}</li>)}</ul>}
                 </div>
                 {job.images?.length ? (
