@@ -7,27 +7,37 @@ import { tools } from "../content";
 type Step = { title: string; tools: string; text: string; points: string[] };
 
 /**
- * The section stays pinned while vertical scrolling moves the cards sideways.
- * After the last card the page carries on as usual.
+ * The section stays pinned while vertical scrolling brings the cards in from the right.
+ * Each card stops at the left edge and the next one slides over it.
  */
 export function ProcessScroller({ title, intro, steps }: { title: string; intro: string; steps: Step[] }) {
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLOListElement>(null);
+  const dots = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const box = root.current, list = track.current;
     if (!box || !list) return;
     let raf = 0, distance = 0;
 
+    const cards = [...list.children] as HTMLElement[];
+    // How far each card travels before it reaches the left edge and stays there.
+    const travel = (i: number) => cards[i].offsetLeft - cards[0].offsetLeft;
+
     const move = () => {
       raf = 0;
       const done = Math.min(Math.max(-box.getBoundingClientRect().top, 0), distance);
-      list.style.transform = `translate3d(${-done}px, 0, 0)`;
-      box.style.setProperty("--progress", String(distance ? done / distance : 0));
+      cards.forEach((card, i) => {
+        // How much of this card the next one has covered, from 0 to 1.
+        const covered = i + 1 < cards.length ? Math.min(Math.max((done - travel(i)) / (travel(i + 1) - travel(i)), 0), 1) : 0;
+        card.style.transform = `translate3d(${-Math.min(done, travel(i))}px, 0, 0) scale(${1 - covered * 0.06})`;
+      });
+      const now = cards.reduce((found, _, i) => (done >= travel(i) - cards[i].offsetWidth / 2 ? i : found), 0);
+      dots.current?.childNodes.forEach((dot, i) => (dot as HTMLElement).toggleAttribute("data-on", i === now));
     };
     const measure = () => {
-      // How far the row sticks out of the screen is how much extra scrolling the section needs.
-      distance = Math.max(list.scrollWidth - box.clientWidth, 0);
+      // The section ends when the last card has reached the left edge.
+      distance = travel(cards.length - 1);
       box.style.setProperty("--distance", `${distance}px`);
       move();
     };
@@ -67,7 +77,7 @@ export function ProcessScroller({ title, intro, steps }: { title: string; intro:
             </li>
           ))}
         </ol>
-        <div className="process-bar" aria-hidden="true"><i /></div>
+        <div ref={dots} className="process-dots" aria-hidden="true">{steps.map((step) => <i key={step.title} />)}</div>
       </div>
     </div>
   );

@@ -79,7 +79,6 @@ main > .ticker { background: var(--lime); }
 .process-pin > ol > li:nth-child(3n + 2) { background: #262823; color: var(--ink); --soft: #ffffff1a; }
 .process-pin > ol > li:nth-child(3n) { background: #eeede4; color: #111; --soft: #0000000f; }
 .process h4 { font-weight: 900; }
-.process-bar { background: var(--line); }
 
 /* Footer and cursor */
 footer { background: #0b0c0a; }
