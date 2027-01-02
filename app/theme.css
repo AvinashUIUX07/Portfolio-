@@ -233,3 +233,14 @@ footer { background: #0b0c0a; }
 .coming-soon { display: grid; place-content: center; gap: 12px; min-height: 60svh; padding: 48px var(--gutter) 96px; text-align: center; }
 .coming-soon p { font-family: var(--font-archivo), sans-serif; font-size: clamp(40px, 8vw, 96px); font-weight: 900; line-height: 1; text-transform: uppercase; color: var(--lime); }
 .coming-soon span { color: var(--soft-text); }
+
+/* Phones: an open project shows only its picture */
+@media (max-width: 809px) {
+  .strip-info { display: none; }
+}
+
+/* Desktop: large project names on the closed cards, without numbers */
+@media (min-width: 810px) {
+  .strip-label { justify-content: center; font-size: clamp(28px, 2.9vw, 46px); text-shadow: 0 2px 10px #000c; }
+  .strip-label b { display: none; }
+}
