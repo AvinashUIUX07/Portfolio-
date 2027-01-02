@@ -339,3 +339,13 @@ footer .brand { box-shadow: 0 0 0 1px #555; }
   .process ul i { width: 22px; height: 22px; }
   .process ul img { width: 14px; height: 14px; }
 }
+
+/* Phones: tool chips in two even columns with larger icons; tools without a logo get a star */
+@media (max-width: 809px) {
+  .process ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .process ul li { min-height: 40px; gap: 8px; padding: 5px 10px 5px 6px; font-size: 13px; }
+  .process ul li:not(:has(i)) { padding-left: 6px; }
+  .process ul li:not(:has(i))::before { content: "✳"; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #111; font-size: 17px; }
+  .process ul i { flex: none; width: 28px; height: 28px; }
+  .process ul img { width: 19px; height: 19px; }
+}
