@@ -290,12 +290,11 @@ footer .brand { box-shadow: 0 0 0 1px #555; }
 
 /* Phones: compact cards, so each one fits under the navbar while stacking. */
 @media (max-width: 809px) {
-  .job-art { display: none; } /* repeats the project names already in the text */
   .job-text { padding-bottom: 8px; }
 }
 /* Phones: straight cards of one height, so the card underneath never peeks out. Text follows the screen height. */
 @media (max-width: 809px) {
-  .job { top: 88px; min-height: min(620px, 100svh - 100px); grid-template-rows: 1fr; margin-bottom: 64px; transform: none; }
+  .job { top: 88px; min-height: min(690px, 100svh - 100px); margin-bottom: 64px; transform: none; }
   .job:last-child { margin-bottom: 0; }
   .job-text { justify-content: flex-start; padding: clamp(6px, 1.2svh, 12px) 8px; }
   .job h3 { font-size: 19px; }
@@ -307,5 +306,21 @@ footer .brand { box-shadow: 0 0 0 1px #555; }
   .job-points li { padding-left: 17px; }
   .job-tools { gap: 5px; margin-top: 0; }
   .job-tools li { padding: 3px 9px; font-size: 11px; }
+  /* The coloured number panel takes whatever room is left at the bottom of the card. */
+  .job { grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+  .job .job-art { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; min-height: 42px; padding: 4px 16px; }
+  .job .job-art b { display: block; position: static; font-size: clamp(32px, 7svh, 72px); line-height: .9; opacity: .45; }
+  .job .job-art ul { display: none; } /* the names are already in the text above */
   .process[data-pinned="true"] .process-dots { display: none; }
+}
+
+@media (max-width: 809px) and (max-height: 640px) {
+  .job-headline { margin-top: 4px; }
+  .job .job-headline { font-size: 18px; }
+  .job-label { margin: 6px 0 2px; }
+  .job-points { gap: 1px; font-size: 11px; line-height: 1.28; }
+  .job-tools li { padding: 1px 7px; font-size: 10px; }
+  .job header { gap: 6px; }
+  .job-now { padding: 2px 8px; }
+  .job .job-art { min-height: 34px; }
 }
