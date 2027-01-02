@@ -305,3 +305,8 @@ footer { background: #0b0c0a; }
   .xc-views > ul[data-on] li { animation: none; }
   .xc-tabs i { transition: none; }
 }
+
+/* Desktop: no "Soon" tag beside the Wireframe tab */
+@media (min-width: 810px) {
+  .project-tabs small { display: none; }
+}
