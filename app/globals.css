@@ -287,7 +287,7 @@ footer .brand { box-shadow: 0 0 0 1px #555; }
 
 }
 
-/* Small phones: cards are taller than the screen, so let them scroll instead of stacking */
-@media (max-width: 809px) and (max-height: 780px) {
-  .job { position: relative; top: 0; margin-bottom: 40px; }
+/* Phones: cards still stack. A tall card sticks only once its bottom is on screen. */
+@media (max-width: 809px) {
+  .job { top: min(calc(88px + var(--i) * 12px), calc(100svh - var(--h, 0px) - 12px)); }
 }
