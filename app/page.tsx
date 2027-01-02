@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import StackFit from "./components/StackFit";
 import { about, aiProcess, aiReality, tools, experience, profile, projects, sections, socials, ticker } from "./content";
 import { CopyEmail } from "./components/CopyEmail";
 import { Cursor } from "./components/Cursor";
@@ -105,7 +104,6 @@ export default function Home() {
 
         <section id="experience">
           <SectionTitle {...sections.experience} />
-          <StackFit />
           <ol className="stack">
             {experience.map((job, i) => (
               <li key={job.company} className="job" style={{ "--tilt": `${[-2, 0, 2][i % 3]}deg`, "--i": i } as CSSProperties}>
