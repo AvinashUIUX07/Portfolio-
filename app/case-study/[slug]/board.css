@@ -78,14 +78,12 @@
 @media (max-width: 700px) {
   .board .glance, .pairs li { grid-template-columns: minmax(0, 1fr); }
   .pairs span { justify-self: center; rotate: 90deg; }
-  /* All section links stay visible: two rows of two instead of one row that gets cut off. */
-  .jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-self: stretch; border-radius: 22px; text-align: center; }
-  .jump a { padding-inline: 4px; }
+  /* Same one-row bar as on desktop, with the four links sharing the width. */
+  .jump { justify-self: stretch; gap: 2px; }
+  .jump a { flex: 1 0 auto; padding-inline: 2px; text-align: center; }
 }
 
 .board > section { scroll-margin-top: 80px; }
-/* The two-row bar on phones is taller. */
-@media (max-width: 700px) { .board > section { scroll-margin-top: 112px; } }
 
 /* The prototype player: the one thing on the page that moves by itself. */
 .player { display: grid; justify-items: center; gap: 16px; min-width: 0; }
