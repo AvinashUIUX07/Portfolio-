@@ -146,7 +146,7 @@ export function Board({ project, study, story, detail }: Props) {
 
       <section id="flow">
         <Title icon="test">USER FLOW</Title>
-        <ol className="flow">{study.flow.map((step) => <li key={step}>{step}</li>)}</ol>
+        <ol className="flow">{study.flow.map((step, i) => <li key={step}><div><b>{step}</b><p>{story.flowNotes[i]}</p></div></li>)}</ol>
       </section>
 
       <section id="screens">
@@ -155,6 +155,9 @@ export function Board({ project, study, story, detail }: Props) {
           <div className="whole" data-phone={phone || undefined}>
             {study.whole.map((w, i) => <Image key={w.image} src={w.image} alt={`${project.name} design ${i + 1}`} width={w.width} height={w.height} sizes={phone ? "(max-width: 700px) 45vw, 280px" : "(max-width: 1040px) 100vw, 900px"} />)}
           </div>
+        ) : study.full ? (
+          // Served as the original file, so it is not compressed again. A small export is not stretched past twice its size.
+          <Image className="full-ui" style={{ maxWidth: study.full.shown ?? study.full.width * 2 }} src={study.full.image} alt={`${project.name} full design`} width={study.full.width} height={study.full.height} unoptimized />
         ) : project.image && <Image className="all" src={project.image} alt={`All ${project.name} screens`} width={2400} height={1400} sizes="(max-width: 1000px) 100vw, 900px" />}
       </section>
     </article>

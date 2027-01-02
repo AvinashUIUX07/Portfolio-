@@ -74,6 +74,9 @@
 .flow li::before { content: counter(step); position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--lime); color: #111; font-size: 13px; font-weight: 800; }
 .flow li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; border-left: 2px dashed #e6ff3d66; }
 .flow li:last-child { padding-bottom: 0; }
+.flow li { align-items: flex-start; }
+.flow b { display: block; padding-top: 4px; }
+.board .flow p { margin: 2px 0 0; font-size: 13px; font-weight: 500; }
 
 @media (max-width: 700px) {
   .board .glance, .pairs li { grid-template-columns: minmax(0, 1fr); }

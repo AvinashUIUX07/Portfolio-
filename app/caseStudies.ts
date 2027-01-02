@@ -21,8 +21,10 @@ export type CaseStudy = {
     features: { title: string; points: string[] }[];
     /** For example "3 Weeks". Hidden until you add it. */
     duration?: string;
+    /** One line for each step of `flow`, in the same order. */
+    flowNotes: string[];
   };
-  /** Only the prototype projects have this. DRAFT text: check it against your own work. */
+  /** Extra board text. DRAFT text: check it against your own work. */
   detail?: {
     breakdown: string[][];
     users: string[];
@@ -44,12 +46,13 @@ export type CaseStudy = {
 export const caseStudies: Record<string, CaseStudy> = {
   Crave: {
     story: {
-      tagline: "Order less slowly, eat sooner",
-      intro: "Hungry people often have to work through cluttered screens before they can order:",
-      pains: ["Too many choices are shown at once.", "Every restaurant or cuisine page looks different.", "After ordering, it is unclear where the food is."],
-      leads: ["Slow decisions", "Confusing journeys", "Repeated checking of the order"],
-      solution: "Crave brings browsing, ordering and tracking into one simple, clear app.",
-      features: [{"title": "Discovery", "points": ["Search and cuisines on the home screen", "Trending places and featured restaurants"]}, {"title": "Menu", "points": ["Filter chips to narrow the list", "Price and add button on every dish"]}, {"title": "Basket", "points": ["Dishes collected in one place", "A clear step from menu to order"]}, {"title": "Live Tracking", "points": ["Arrival time and order status", "Map and rider details together"]}],
+      tagline: "From craving to doorstep, without the guesswork",
+      intro: "Hunger does not wait, yet many food apps make people work before they can eat:",
+      pains: ["A crowded first screen asks for too many decisions at once.", "Each restaurant or cuisine page behaves differently.", "Once the order is placed, the food seems to disappear."],
+      leads: ["Decision fatigue", "Abandoned baskets", "Anxious, repeated checking"],
+      solution: "Crave turns ordering into one calm, continuous journey: discover, pick, pay and watch the food arrive, with every screen asking for only one decision.",
+      features: [{"title": "Smart Discovery", "points": ["Search and cuisines up front", "Trending places and featured restaurants"]}, {"title": "One Menu Pattern", "points": ["Filter chips narrow the list in a tap", "Price and add button on every dish"]}, {"title": "Focused Basket", "points": ["Every chosen dish in one place", "A clear step from menu to order"]}, {"title": "Live Tracking", "points": ["Arrival time and order status", "Map and rider details together"]}],
+      flowNotes: ["A short, warm introduction to the app.", "A quick account, then straight to the food.", "Search, cuisines and trending places at a glance.", "Narrow the choice by what you feel like eating.", "Browse dishes with prices and add buttons.", "Review the order before it goes out.", "Follow the rider until the food is at the door."],
     },
     detail: {
       breakdown: [["Product", "Food delivery mobile app."], ["Platform", "Phone."], ["My work", "UI, UX, user flows, wireframes and prototype."], ["Main task", "Find food, order it and track the delivery."]],
@@ -78,12 +81,13 @@ export const caseStudies: Record<string, CaseStudy> = {
   "City Cabs": {
     prototype: "https://embed.figma.com/proto/DnWJpHCVlvOiZ7yR1isA31/Wine-Website?node-id=471-13615&starting-point-node-id=471%3A8198&page-id=24%3A326&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&footer=false&embed-host=portfolio",
     story: {
-      tagline: "Fewer taps, faster rides",
-      intro: "Riders in a hurry want a cab or bike without extra steps:",
-      pains: ["Long sign up forms delay the first booking.", "The destination is hard to enter quickly.", "Fare and arrival time are not easy to compare."],
+      tagline: "Where to? Booked before you finish the thought",
+      intro: "A rider on the street has one thing on their mind, getting moving, and every extra step stands in the way:",
+      pains: ["Long sign up forms delay the very first ride.", "Entering a destination takes too much effort.", "Fare and arrival time are hard to compare."],
       leads: ["Drop-off during sign up", "Slow booking", "Unsure ride choices"],
-      solution: "City Cabs gets a rider from sign up to booking in a few taps.",
-      features: [{"title": "Quick Sign Up", "points": ["Phone number only", "Large keypad and verification"]}, {"title": "Home", "points": ["Destination search first", "Other services below"]}, {"title": "Ride Choice", "points": ["Bike or cab options", "Fare and arrival time for each"]}, {"title": "Booking", "points": ["Route shown on the map", "One clear Book Ride action"]}],
+      solution: "City Cabs strips booking down to what matters: a phone number, a destination and a ride, with fare and arrival time side by side before the rider commits.",
+      features: [{"title": "One Field Sign Up", "points": ["Phone number only", "Large keypad and quick verification"]}, {"title": "Destination First", "points": ["Search leads the home screen", "Other services stay out of the way"]}, {"title": "Clear Ride Choice", "points": ["Bike or cab options", "Fare and arrival time for each"]}, {"title": "Confident Booking", "points": ["Route shown on the map", "One clear Book Ride action"]}],
+      flowNotes: ["One obvious action to get started.", "The only detail needed to create an account.", "A quick check that keeps the account safe.", "The destination search is the first thing on screen.", "Compare bike and cab by fare and time.", "Confirm with the route in front of you."],
     },
     detail: {
       breakdown: [["Product", "Short ride booking app."], ["Platform", "Phone."], ["My work", "UI design and prototype."], ["Main task", "Sign up and book a bike or cab."]],
@@ -111,12 +115,13 @@ export const caseStudies: Record<string, CaseStudy> = {
   Vintale: {
     prototype: "https://embed.figma.com/proto/DnWJpHCVlvOiZ7yR1isA31/Wine-Website?node-id=471-7575&starting-point-node-id=471%3A8198&page-id=24%3A326&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&footer=false&embed-host=portfolio",
     story: {
-      tagline: "A bold shelf for every bottle",
-      intro: "Wine shoppers online often meet pages that are hard to scan:",
-      pains: ["Bottles get lost in cluttered layouts.", "Prices and names are scattered.", "The brand feels like any other store."],
-      leads: ["Weak first impression", "Hard comparison", "Less trust before buying"],
-      solution: "Vintale presents the wines in an editorial layout that leads visitors to Shop Now.",
-      features: [{"title": "Hero Offer", "points": ["Large headline and bottle", "A clear Shop Now button"]}, {"title": "Collection", "points": ["Bottles lined up together", "Name and price under each"]}, {"title": "Brand Story", "points": ["The story behind the wine", "Bold editorial visuals"]}, {"title": "Service Highlights", "points": ["Delivery and easy returns", "Secure payment"]}],
+      tagline: "A wine shelf that feels like a magazine spread",
+      intro: "A good bottle deserves more than a thumbnail in a grid, but many online wine stores feel exactly like that:",
+      pains: ["Bottles get lost in cluttered layouts.", "Names and prices are scattered around the page.", "The brand looks like every other store."],
+      leads: ["A forgettable first impression", "Slow comparison", "Little trust before buying"],
+      solution: "Vintale gives the bottle the stage: an editorial layout with a bold headline, generous space and a single clear path from first glance to Shop Now.",
+      features: [{"title": "Hero Offer", "points": ["Large headline and one bottle", "A clear Shop Now button"]}, {"title": "Collection", "points": ["Bottles lined up together", "Name and price under each"]}, {"title": "Brand Story", "points": ["The story behind the wine", "Bold editorial visuals"]}, {"title": "Service Highlights", "points": ["Delivery and easy returns", "Secure payment"]}],
+      flowNotes: ["One bottle, one offer, one button.", "Compare bottles side by side.", "Learn what makes the brand worth choosing.", "Delivery, returns and payment answered before buying."],
     },
     detail: {
       breakdown: [["Product", "Wine brand website."], ["Platform", "Website."], ["My work", "Web, UI and visual design, and prototype."], ["Main task", "Show the wines and lead to Shop Now."]],
@@ -161,17 +166,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       { problem: "Comparing bowls on separate pages takes many clicks.", fix: "Put four thumbnails on the same screen with a line under the chosen one." },
     ],
     story: {
-      tagline: "One bowl, one colour",
-      intro: "Food websites often make it hard to feel the flavour before ordering:",
-      pains: ["Small photos hide the ingredients.", "Every item is shown in the same plain style.", "Switching between items means loading new pages."],
+      tagline: "Taste the colour before you taste the bowl",
+      intro: "Food is chosen with the eyes first, yet many food websites make every flavour look the same:",
+      pains: ["Small photos hide the fresh ingredients.", "Every item is shown in the same plain style.", "Switching between items means loading new pages."],
       leads: ["Less appetite appeal", "Slow comparison", "A brand that is easy to forget"],
-      solution: "Moon turns the whole screen into the chosen flavour and switches bowls in one click.",
-      features: [
-        { title: "Flavour Themes", points: ["Background colour matches the bowl", "One layout for every flavour"] },
-        { title: "Bowl Picker", points: ["Four round thumbnails", "A line marks the chosen bowl"] },
-        { title: "Hero", points: ["Large flavour name", "Short description of ingredients"] },
-        { title: "Navigation", points: ["Home, Specialties, About Us, Contact", "Logo built around a fruit shape"] },
-      ],
+      solution: "Moon turns the whole screen into the chosen flavour. One click changes the bowl, the colour and the story, so comparing feels like play.",
+      features: [{"title": "Flavour Themes", "points": ["Background colour matches the bowl", "One layout for every flavour"]}, {"title": "Bowl Picker", "points": ["Four round thumbnails", "A line marks the chosen bowl"]}, {"title": "Immersive Hero", "points": ["Large flavour name", "Short description of ingredients"]}, {"title": "Simple Navigation", "points": ["Home, Specialties, About Us, Contact", "Logo built around a fruit shape"]}],
+      flowNotes: ["Land straight on a large, colourful bowl.", "Choose from four thumbnails.", "The whole screen takes on the flavour.", "See what goes into the bowl.", "Continue to the rest of the menu."],
     },
     detail: {
       breakdown: [["Product", "Smoothie bowl brand website."], ["Platform", "Website."], ["My work", "Web, UI and visual design, and prototype."], ["Main task", "Show each bowl and let visitors switch between them."]],
@@ -221,17 +222,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       { problem: "Some people will not create an account just to look around.", fix: "Added Enter as Guest beside Sign In." },
     ],
     story: {
-      tagline: "Architectural tailoring",
-      intro: "Shopping for fashion on a phone often feels crowded and rushed:",
-      pains: ["Offers and colours compete with the products.", "One small photo hides fit and fabric.", "Checkout asks for a lot at once."],
+      tagline: "A fashion magazine you can shop",
+      intro: "Fashion is about mood and detail, but shopping for it on a phone often feels like scrolling a discount flyer:",
+      pains: ["Offers and colours compete with the clothes.", "One small photo hides fit and fabric.", "Checkout asks for everything at once."],
       leads: ["Less trust in the product", "Hesitation before buying", "Carts left unfinished"],
-      solution: "Valence gives each piece space like a magazine page and keeps buying in a few clear steps.",
-      features: [
-        { title: "Discover", points: ["Seasonal drop banner", "Trending pieces and seasonal picks"] },
-        { title: "Shop", points: ["Category chips, filter and sort", "Save to wishlist from the grid"] },
-        { title: "Product", points: ["Extra views, size picker and size guide", "Style With suggestions"] },
-        { title: "Bag and Checkout", points: ["Quantity control and subtotal", "Card or Apple Pay, with an order summary"] },
-      ],
+      solution: "Valence gives every piece the space of a magazine page, then keeps the route from inspiration to checkout short, visible and calm.",
+      features: [{"title": "Discover", "points": ["Seasonal drop banner", "Trending pieces and seasonal picks"]}, {"title": "Shop", "points": ["Category chips, filter and sort", "Save to wishlist from the grid"]}, {"title": "Product", "points": ["Extra views, size picker and size guide", "Style With suggestions"]}, {"title": "Bag and Checkout", "points": ["Quantity control and subtotal", "Card or Apple Pay, with an order summary"]}],
+      flowNotes: ["The brand sets the mood.", "Sign in, or look around as a guest.", "A seasonal story leads to new arrivals.", "Filter and sort the collection.", "Check views and size before adding.", "Adjust quantity and see the subtotal.", "Pay with a clear step bar and summary."],
     },
     detail: {
       breakdown: [["Product", "Fashion shopping app."], ["Platform", "Phone."], ["My work", "UI design, visual design, user flows and prototype."], ["Main task", "Find a piece, pick a size and buy it."]],
@@ -242,6 +239,22 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
   },
   Slick: {
+    detail: {
+      breakdown: [["Product", "Sneaker brand website."], ["Platform", "Website."], ["My work", "Web, UI and visual design."], ["Main task", "Find a pair and see its price."]],
+      users: ["Shoppers following the latest sneakers.", "Parents buying for their children.", "Deal seekers comparing old and new prices."],
+      product: ["A large shoe leads the page.", "Best sellers are split by who they are for.", "Campaign blocks break up the long scroll."],
+      takeaways: ["White space makes the product the hero.", "Tabs shorten the search.", "A long page needs changes of rhythm."],
+      meeting: [],
+    },
+    story: {
+      tagline: "Sneakers that steal the scroll",
+      intro: "Sneaker shoppers buy with their eyes, and a busy store makes even a great shoe look ordinary:",
+      pains: ["Small product shots hide the design of the shoe.", "Best sellers for different people are mixed together.", "A long product page starts to feel repetitive."],
+      leads: ["Weak product desire", "Time lost hunting for the right pair", "Visitors leaving halfway down"],
+      solution: "Slick puts the shoe in the spotlight on a clean white stage, then sets the pace with bold campaign blocks that keep visitors scrolling towards the right pair.",
+      features: [{"title": "Bold Hero", "points": ["Headline and featured shoe", "Shop Now in the first view"]}, {"title": "Popular Products", "points": ["A slider of trending shoes", "A campaign banner for contrast"]}, {"title": "Best Sellers", "points": ["Man, Woman, Boy and Child tabs", "Old and new price on each card"]}, {"title": "Social Proof", "points": ["Store partners strip", "Customer ratings before the footer"]}],
+      flowNotes: ["A featured shoe and Shop Now, straight away.", "Familiar store names build confidence.", "Swipe through what is trending.", "A pink break that refreshes attention.", "Pick a tab and compare prices.", "Read ratings before deciding."],
+    },
     full: { image: "/case/slick/full.jpg", width: 2160, height: 7033 },
     overview: "Slick is a sneaker store website that puts large shoe photos on a clean white layout.",
     goal: "Make the shoes the focus and let visitors reach best sellers quickly.",
@@ -259,6 +272,22 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   "Pet-First": {
+    detail: {
+      breakdown: [["Product", "Pet care service website."], ["Platform", "Website."], ["My work", "Web, UI and visual design."], ["Main task", "Find the right service for a pet."]],
+      users: ["Pet owners looking for a service.", "New pet parents who need guidance.", "People considering adoption."],
+      product: ["Warm colours and doodles set the tone.", "Pet types are shown as photos.", "A newsletter keeps visitors connected."],
+      takeaways: ["Warmth builds trust before the details do.", "Pictures are faster to scan than lists.", "Reviews belong near the end of the journey."],
+      meeting: [],
+    },
+    story: {
+      tagline: "Pet care that feels like a wagging tail",
+      intro: "Pet parents want care they can trust, but many pet service websites feel cold and hard to navigate:",
+      pains: ["Clinical layouts do not feel like they love animals.", "Pet types and services are buried in text.", "New pet parents do not know where to start."],
+      leads: ["Low trust", "Confusion about the right service", "Visitors who never come back"],
+      solution: "Pet-First greets visitors with warmth: real pet photos, hand drawn shapes and a clear path from their kind of pet to the service it needs.",
+      features: [{"title": "Warm Welcome", "points": ["A clear promise with Learn More", "A large, friendly dog photo"]}, {"title": "Pet Categories", "points": ["Round photos instead of text lists", "The chosen pet is enlarged"]}, {"title": "Services and Parenting", "points": ["Easy to scan service cards", "Adoption, food and delivery points"]}, {"title": "Trust and Return", "points": ["Customer words with a photo", "Newsletter sign up"]}],
+      flowNotes: ["A friendly first impression and one clear button.", "Start with the kind of pet you have.", "See what is on offer for them.", "Guidance on adoption, food and delivery.", "Hear from other pet parents.", "Stay in touch through the newsletter."],
+    },
     full: { image: "/case/pet-first/full.jpg", width: 2160, height: 6281 },
     overview: "Pet-First is a pet care website that uses warm colours, hand drawn shapes and large pet photos.",
     goal: "Feel friendly and trustworthy while helping owners find the right service.",
@@ -276,6 +305,22 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   "Brainwave.io": {
+    detail: {
+      breakdown: [["Product", "Furniture and interior store website."], ["Platform", "Website."], ["My work", "Web, UI and visual design."], ["Main task", "Browse by room and add a product to the cart."]],
+      users: ["People furnishing a new home.", "Shoppers updating a single room.", "Buyers who read reviews before choosing."],
+      product: ["Rooms organise the range.", "Price and rating sit with each product.", "Reviews support the decision."],
+      takeaways: ["Context helps people picture a piece at home.", "Fewer, clearer paths beat a long catalogue.", "Trust signals matter for big purchases."],
+      meeting: [],
+    },
+    story: {
+      tagline: "Shop the room, not just the chair",
+      intro: "Furniture is hard to judge on its own, and a huge catalogue leaves shoppers guessing what will fit their home:",
+      pains: ["A large range is slow to browse.", "Single product shots give no sense of a room.", "It is hard to trust a product before adding it to the cart."],
+      leads: ["Overwhelmed shoppers", "Doubt about style and fit", "Hesitation at the cart"],
+      solution: "Brainwave.io starts with the room. Visitors browse by space, see pieces in a furnished setting and get price, rating and reviews before they add to cart.",
+      features: [{"title": "Room Hero", "points": ["Headline over a furnished room", "Rooms ready to browse"]}, {"title": "Browse by Room", "points": ["Shop the space you are furnishing", "A shorter path through the range"]}, {"title": "Product Cards", "points": ["Price and rating visible", "Add to cart in place"]}, {"title": "Reviews", "points": ["Customer experiences on the page", "Confidence before buying"]}],
+      flowNotes: ["Start inside a styled room.", "Narrow the range to your space.", "Compare price and rating.", "Keep the pieces you like.", "Check what other buyers say."],
+    },
     screens: [{ image: "/case/brainwave-io/hero.jpg", title: "Hero", text: "Headline over a furnished room, with rooms to browse." }],
     full: { image: "/case/brainwave-io/full.jpg", width: 1432, height: 5499, shown: 720 },
     problems: [
@@ -288,6 +333,22 @@ export const caseStudies: Record<string, CaseStudy> = {
     colors: ["#4a3aef", "#161c2d", "#68d585", "#f4f7fa"],
   },
   LankaStay: {
+    detail: {
+      breakdown: [["Product", "Hotel booking website with dashboards."], ["Platform", "Website."], ["My work", "Web design, UI design and dashboard design."], ["Main task", "Book a stay, and manage bookings."]],
+      users: ["Travellers booking a stay.", "Hotel owners managing their property.", "Admins overseeing the platform."],
+      product: ["Booking is split into clear steps.", "Owners and admins have separate dashboards.", "Search is the starting point."],
+      takeaways: ["Long forms feel lighter in steps.", "Different roles need different screens.", "A confirmation closes the loop."],
+      meeting: [],
+    },
+    story: {
+      tagline: "One platform, three people, zero confusion",
+      intro: "Booking a stay involves guests, hotel owners and admins, and each of them needs something different:",
+      pains: ["Guests face a lot of questions before they can book.", "Owners need to see and manage their own bookings.", "Admins need an overview without the guest clutter."],
+      leads: ["Bookings left halfway", "Scattered management", "One interface that suits nobody"],
+      solution: "LankaStay breaks booking into clear steps for guests and gives owners and admins their own dashboards, so every role sees only what it needs.",
+      features: [{"title": "Search and Discover", "points": ["Search for a stay", "Most picked places up front"]}, {"title": "Step by Step Booking", "points": ["Details, booking information and payment", "A clear confirmation at the end"]}, {"title": "Owner Dashboard", "points": ["Manage their bookings", "Separate from the guest site"]}, {"title": "Admin Dashboard", "points": ["Oversee the platform", "Its own focused screens"]}],
+      flowNotes: ["Find places that match the trip.", "Look at the stay before committing.", "Enter guest and date details.", "Pay in a dedicated step.", "Get a clear confirmation."],
+    },
     screens: [{ image: "/case/lankastay/hero.jpg", title: "Hero", text: "Search for a stay and see the most picked places." }],
     full: { image: "/case/lankastay/full.jpg", width: 1100, height: 11179 },
     problems: [
