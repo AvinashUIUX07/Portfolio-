@@ -70,7 +70,7 @@ export function Board({ project, study, story, detail }: Props) {
       </ul>
 
       <nav className="jump" aria-label="Sections">
-        {[["problem", "Problem"], ["solution", "Solution"], ["process", "Process"], ["flow", "User flow"], ["screens", "Screens"], ...(study.prototype ? [["prototype", "▶ Prototype"]] : [])].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        {[["problem", "Problem"], ["solution", "Solution"], ["process", "Process"], ["flow", "User flow"]].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>
 
       <section id="problem">

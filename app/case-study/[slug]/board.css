@@ -78,8 +78,8 @@
 @media (max-width: 700px) {
   .board .glance, .pairs li { grid-template-columns: minmax(0, 1fr); }
   .pairs span { justify-self: center; rotate: 90deg; }
-  /* All section links stay visible: two rows of three instead of one row that gets cut off. */
-  .jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-self: stretch; border-radius: 22px; text-align: center; }
+  /* All section links stay visible: two rows of two instead of one row that gets cut off. */
+  .jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-self: stretch; border-radius: 22px; text-align: center; }
   .jump a { padding-inline: 4px; }
 }
 
